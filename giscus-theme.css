@@ -1,20 +1,22 @@
 :root {
     color-scheme: light;
-
     --color-canvas-default: #E8DFD0;
     --color-canvas-overlay: #F5F0E6;
-    --color-canvas-inset: #F5F0E6;
-
+    --color-canvas-inset: #E8DFD0;
     --color-fg-default: #29251F;
     --color-fg-muted: #53634A;
-
     --color-accent-fg: #6B302E;
     --color-border-default: #B8AA94;
-
     --color-btn-bg: #F5F0E6;
     --color-btn-border: #B8AA94;
     --color-btn-text: #6B302E;
-
     --color-btn-primary-bg: #6B302E;
     --color-btn-primary-text: #F5F0E6;
+}
+
+.gsc-comment-box,
+.gsc-comment {
+    background-color: #F5F0E6 !important;
+    border: 1px solid #B8AA94 !important;
+    border-radius: 8px !important;
 }
