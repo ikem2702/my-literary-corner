@@ -1,216 +1,446 @@
+
+/* =========================================
+   MY LITERARY CORNER
+   Editorial magazine meets playful scrapbook
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Caveat:wght@500;600;700&display=swap');
+
+:root {
+    --cream: #F5F0E6;
+    --paper: #FFFDF7;
+    --burgundy: #6B302E;
+    --burgundy-dark: #48201F;
+    --olive: #53634A;
+    --beige: #E8DFD0;
+    --gold: #D69B54;
+    --ink: #29251F;
+    --muted: #807568;
+    --line: #C9BBA7;
+    --shadow: 5px 6px 0 rgba(107, 48, 46, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #F5F0E6;
-    color: #29251F;
-    font-family: Georgia, serif;
+    margin: 0;
+    background-color: var(--cream);
+    background-image: radial-gradient(#d8cbb8 0.65px, transparent 0.65px);
+    background-size: 17px 17px;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+    animation: pageEnter 0.8s ease both;
 }
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PAGE LAYOUT */
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 35px 70px;
+    position: relative;
+}
+
+main {
+    position: relative;
+}
+
+/* DECORATIVE SCRAPBOOK DETAILS */
+
+.container::before {
+    content: "✳";
+    position: absolute;
+    top: 145px;
+    left: -18px;
+    color: var(--gold);
+    font-size: 38px;
+    transform: rotate(-15deg);
+    animation: slowSpin 14s linear infinite;
+    pointer-events: none;
+}
+
+.container::after {
+    content: "✦";
+    position: absolute;
+    top: 390px;
+    right: -12px;
+    color: var(--burgundy);
+    font-size: 27px;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes slowSpin {
+    to { transform: rotate(345deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+/* MAIN TITLE */
+
 h1 {
-    color: #6B302E;
+    color: var(--burgundy);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
     text-align: center;
-    font-size: 42px;
+    letter-spacing: -2px;
+    margin: 35px 0 15px;
+    position: relative;
 }
+
+h1::after {
+    content: "✳";
+    display: inline-block;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 0.45em;
+    vertical-align: top;
+    margin-left: 10px;
+    animation: slowSpin 15s linear infinite;
+}
+
+/* SMALL EDITORIAL SUBHEADINGS */
+
+h3 {
+    color: var(--olive);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 15px 0 30px;
+}
+
+h2 {
+    color: var(--burgundy);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.2;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+}
+
+h2::after {
+    content: "✦";
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-left: 10px;
+}
+
+/* BODY TEXT */
 
 p {
-    font-size: 18px;
-    line-height: 1.8;
-    max-width: 8oopx;
-    margin: 20px auto;
-}
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 30px;
-}
-
-h1 {
-    color: #6B302E;
-    font-size: 46px;
-    text-align: center;
-    margin-bottom: 30px;
-    letter-spacing: 2px;
-}
-h3 {
-    text-align: center;
-    color: #53634A;
-    font-size: 13px;
-    letter-spacing: 3px;
-}
-h2 {
-    color: #6B302E;
-    font-size: 25px;
-    border-bottom: 1px solid #B8AA94;
-    padding-bottom: 8px;
-}
-
-.book {
-    background-color: #E8DFD0;
-    padding: 25px;
-    margin: 25px auto;
-    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.9;
     max-width: 800px;
+    margin: 18px auto;
+}
+
+strong {
+    color: var(--burgundy);
+}
+
+/* NAVIGATION */
+
 nav {
-    text-align: center;
-    padding: 20px;
-    margin: 25px 0;
-    border-top: 1px solid #B8AA94;
-    border-bottom: 1px solid #B8AA94;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 10px;
+    margin: 28px 0 40px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 }
 
 nav a {
-    color: #6B302E;
+    color: var(--burgundy);
     text-decoration: none;
-    margin: 0 15px;
-    font-size: 15px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 13px;
+    border-radius: 30px;
+    transition: all 0.25s ease;
+    position: relative;
 }
 
-.article {
-    background-color: #E8DFD0;
-    padding: 20px;
-    margin: 20px auto;
-    max-width: 800px;
-    border-left: 4px solid #6B302E;
+nav a:hover {
+    background: var(--burgundy);
+    color: var(--cream);
+    transform: translateY(-3px) rotate(-2deg);
 }
 
-.article a {
-    color: #6B302E;
-    text-decoration: none;
-    font-weight: bold;
-}
+/* WELCOME / INTRO AREA */
 
 .welcome {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 50px 30px;
+    margin: 35px auto;
+    max-width: 900px;
     text-align: center;
-    padding: 35px 20px;
-    margin: 30px auto;.article-meta {
-    text-align: center;
-    color: #53634A;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin: 15px 0 30px;
+    position: relative;
+    box-shadow: var(--shadow);
+    transform: rotate(-0.5deg);
 }
-    max-width: 800px;
+
+.welcome::before {
+    content: "THE CULTURE EDIT";
+    position: absolute;
+    top: -13px;
+    left: 25px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 5px 13px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    transform: rotate(-3deg);
+}
+
+.welcome::after {
+    content: "✧";
+    position: absolute;
+    right: 22px;
+    bottom: 8px;
+    color: var(--burgundy);
+    font-size: 36px;
+    animation: float 3.5s ease-in-out infinite;
 }
 
 .welcome p {
-    color: #53634A;
+    color: var(--olive);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 19px;
     font-style: italic;
 }
-/* Navigation links */
-nav a {
-    color: #6B302E;
-    text-decoration: none;
-    margin: 0 15px;
-    font-size: 15px;
-    transition: color 0.3s;
-}
 
-nav a:hover {
-    color: #A77B50;
-    text-decoration: underline;
-}
+/* ARTICLE / BOOK CARDS */
 
-/* Article links */
-.article a {
-    color: #6B302E;
-    text-decoration: none;
-    font-weight: bold;
-    border-bottom: 1px solid #B8AA94;
-    padding-bottom: 4px;
-}
-
-.article a:hover {
-    color: #A77B50;
-}
-
-/* Character Court */
-.culture-corner {
-    background-color: #E8DFD0;
+.book {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 5px;
     padding: 30px;
-    margin: 40px 0;
-    border-radius: 8px;
+    margin: 35px auto;
+    max-width: 850px;
+    position: relative;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.culture-corner button {
-    background-color: #6B302E;
-    color: #F5F0E6;
-    border: none;
-    padding: 12px 20px;
-    margin: 8px 5px;
+.book:nth-of-type(even) {
+    transform: rotate(0.35deg);
+}
+
+.book:nth-of-type(odd) {
+    transform: rotate(-0.35deg);
+}
+
+.book:hover {
+    transform: translateY(-7px) rotate(0deg);
+    box-shadow: 8px 12px 0 rgba(107, 48, 46, 0.13);
+}
+
+.book::before {
+    content: "✷";
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    color: var(--gold);
+    font-size: 25px;
+    transform: rotate(12deg);
+}
+
+/* ARTICLE HEADINGS */
+
+article h1 {
+    text-align: left;
+    font-size: clamp(38px, 6vw, 64px);
+    margin-top: 30px;
+}
+
+article h1::after {
+    display: none;
+}
+
+article h2 {
+    text-align: left;
+}
+
+/* IMAGES */
+
+img {
+    max-width: 100%;
+    height: auto;
     border-radius: 4px;
-    cursor: pointer;
-    font-family: Georgia, serif;
 }
 
-.culture-corner button:hover {
-    background-color: #53634A;
-}
-
-.culture-corner textarea {
+.book img,
+article img {
     display: block;
-    width: 100%;
-    min-height: 90px;
-    padding: 12px;
-    margin: 15px 0;
-    box-sizing: border-box;
-    font-family: Georgia, serif;
-    background-color: #F5F0E6;
-    border: 1px solid #B8AA94;
+    margin: 25px auto;
+    box-shadow: 6px 7px 0 var(--beige);
+    transition: transform 0.3s ease;
 }
-/* All website links */
+
+.book img:hover,
+article img:hover {
+    transform: rotate(1deg) scale(1.02);
+}
+
+/* LINKS */
+
 a {
-    color: #6B302E;
-    text-decoration: none;
-    border-bottom: 1px solid #B8AA94;
-    padding-bottom: 3px;
-    transition: 0.3s;
+    color: var(--burgundy);
+    transition: color 0.2s ease;
 }
 
 a:hover {
-    color: #A77B50;
-    border-bottom: 1px solid #A77B50;
+    color: var(--olive);
 }
 
-/* Navigation */
-nav a {
-    border-bottom: none;
+/* BUTTONS AND INTERACTIVE ELEMENTS */
+
+button {
+    background: var(--burgundy);
+    color: var(--cream);
+    border: 1px solid var(--burgundy);
+    border-radius: 30px;
+    padding: 12px 23px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
     letter-spacing: 1px;
-}
-
-nav a:hover {
-    border-bottom: 1px solid #A77B50;
-}
-/* Character Court */
-.culture-corner {
-    background: #E8DFD0;
-    border: 1px solid #B8AA94;
-    padding: 35px;
-    margin: 45px 0;
-    border-radius: 3px;
-    text-align: center;
-}
-
-.culture-corner h2 {
-    text-align: center;
-    border-bottom: none;
-}
-
-.culture-corner button {
-    background: #F5F0E6;
-    color: #6B302E;
-    border: 1px solid #B8AA94;
-    padding: 13px 18px;
-    margin: 7px;
+    text-transform: uppercase;
     cursor: pointer;
-    font-family: Georgia, serif;
-    font-size: 15px;
-    transition: 0.3s;
+    transition: all 0.25s ease;
 }
 
-.culture-corner button:hover {
-    background: #6B302E;
-    color: #F5F0E6;
+button:hover {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    transform: translateY(-3px) rotate(-1deg);
 }
 
-#verdict-result {
-    color: #53634A;
-    font-style: italic;
-    margin-top: 20px;
+textarea,
+input {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 12px;
+    font-family: 'DM Sans', sans-serif;
+    max-width: 100%;
+}
+
+/* ABOUT SECTION */
+
+#about {
+    background: var(--beige);
+    padding: 35px;
+    margin: 55px auto 20px;
+    border-left: 5px solid var(--burgundy);
+    position: relative;
+}
+
+#about::after {
+    content: "A NOTE FROM THE EDITOR";
+    display: block;
+    color: var(--olive);
+    font-family: 'Caveat', cursive;
+    font-size: 21px;
+    text-align: right;
+    margin-top: 15px;
+    transform: rotate(-2deg);
+}
+
+/* SMALL SCREEN ADJUSTMENTS */
+
+@media (max-width: 650px) {
+    .container {
+        padding: 20px 17px 50px;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+        margin-top: 25px;
+    }
+
+    nav {
+        gap: 4px;
+        margin: 20px 0 30px;
+    }
+
+    nav a {
+        font-size: 10px;
+        padding: 8px 9px;
+    }
+
+    .welcome {
+        padding: 40px 20px;
+    }
+
+    .book {
+        padding: 22px;
+    }
+
+    #about {
+        padding: 25px 20px;
+    }
+
+    .container::before {
+        left: 0;
+        font-size: 25px;
+    }
+
+    .container::after {
+        right: 0;
+        font-size: 20px;
+    }
+}
+
+/* ACCESSIBILITY: RESPECT REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
