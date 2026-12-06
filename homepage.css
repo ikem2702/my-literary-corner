@@ -941,3 +941,62 @@
         transition-duration: .01ms !important;
     }
 }
+
+/* ==========================================
+   REFINED SCALE — SAME EDITORIAL IDENTITY
+   A measured reduction in oversized elements.
+========================================== */
+.home-page .container { max-width: 1240px; }
+.masthead { min-height: 184px; }
+.masthead-name { font-size: clamp(54px, 8vw, 106px); letter-spacing: -6px; }
+.mag-nav { min-height: 45px; gap: 27px; }
+.ticker { min-height: 35px; margin-top: 18px; }
+.hero-editorial { padding-top: 30px; padding-bottom: 20px; }
+.hero-grid { min-height: 455px; gap: 16px; padding: 28px 0; }
+.hero-copy h1 { font-size: clamp(72px, 10.5vw, 138px); letter-spacing: -7px; }
+.hero-description { max-width: 370px; font-size: 17px; margin: 24px 0 21px; }
+.hero-art { min-height: 420px; }
+.art-paper-one { min-height: 305px; padding: 23px; }
+.art-star { font-size: 52px; }
+.star-two { font-size: 64px; }
+.art-sticker { width: 76px; height: 76px; font-size: 11px; }
+.feature-section { padding: 60px 2% 68px; }
+.section-heading { margin-bottom: 28px; }
+.section-heading h2, .about-heading h2 { font-size: clamp(40px, 6.2vw, 72px); }
+.featured-article { min-height: 390px; }
+.feature-visual { min-height: 390px; }
+.feature-book-art { min-height: 280px; padding: 19px; }
+.feature-copy { padding: clamp(22px, 4vw, 52px); }
+.feature-copy h3 { font-size: clamp(32px, 4.5vw, 52px); }
+.feature-intro { font-size: 14px; margin: 20px 0; }
+.manifesto-section { margin: 64px 0; padding: 46px 9%; }
+.manifesto-section p { font-size: clamp(25px, 4vw, 46px); }
+.manifesto-doodle { font-size: 56px; }
+.reading-room-promo { min-height: 350px; margin: 68px 0; }
+.promo-copy { padding: clamp(26px, 4.5vw, 56px); }
+.promo-copy h2 { font-size: clamp(39px, 5.5vw, 68px); }
+.promo-big { font-size: clamp(44px, 6.5vw, 82px); }
+.promo-sticker { width: 76px; height: 76px; font-size: 11px; }
+.promo-spark { font-size: 60px; }
+.about-section { gap: 48px; padding: 56px 3%; }
+.about-copy { font-size: 16px; }
+.editor-signature strong { font-size: 29px; }
+.mag-footer { padding: 22px 2%; }
+.footer-name { font-size: 19px; }
+
+@media (max-width: 760px) {
+  .masthead { min-height: 138px; padding: 22px 2%; }
+  .masthead-name { font-size: clamp(53px, 14vw, 88px); letter-spacing: -4px; }
+  .hero-grid { min-height: 0; padding: 28px 0 12px; }
+  .hero-copy h1 { font-size: clamp(68px, 17vw, 112px); letter-spacing: -5px; }
+  .hero-art { min-height: 350px; }
+  .art-paper-one { min-height: 265px; }
+  .feature-section { padding: 42px 4%; }
+  .feature-visual { min-height: 335px; }
+  .feature-book-art { min-height: 250px; }
+  .feature-copy { padding: 30px 22px 48px; }
+  .manifesto-section { margin: 46px 0; padding: 34px 7%; }
+  .reading-room-promo { margin: 48px 0; }
+  .promo-art { min-height: 270px; }
+  .about-section { gap: 22px; padding: 42px 3%; }
+}
