@@ -1,148 +1,226 @@
 
-/* THE READING ROOM — EDITORIAL GAME DESIGN */
+/* =========================================
+   THE READING ROOM
+   A CHAOTIC LITERARY CLUBHOUSE
+========================================= */
 
 .room-header {
+    position: relative;
     text-align: center;
-    padding-top: 20px;
+    padding-top: 25px;
 }
 
 .back-link {
     display: inline-block;
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
+    font-weight: 900;
+    letter-spacing: 2px;
     text-decoration: none;
+    border-bottom: 2px solid var(--red);
 }
 
 .eyebrow {
-    color: var(--olive);
+    color: var(--red);
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 3px;
+    font-weight: 900;
+    letter-spacing: 4px;
     text-transform: uppercase;
 }
 
 .room-header h1 {
-    margin-top: 30px;
+    font-size: clamp(48px, 10vw, 100px);
+    letter-spacing: -4px;
+    transform: rotate(-2deg);
+    text-shadow: 4px 4px 0 var(--yellow);
 }
 
 .room-header h1 span {
-    color: var(--gold);
-    font-size: .5em;
+    display: inline-block;
+    color: var(--red);
+    font-size: .4em;
     vertical-align: top;
+    transform: rotate(10deg);
 }
 
 .room-intro {
-    max-width: 700px;
-    margin: 30px auto;
-    padding: 25px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    position: relative;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    transform: rotate(.8deg);
+}
+
+.room-intro::before {
+    content: "YOU'RE INVITED!";
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    padding: 6px 13px;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    transform: rotate(4deg);
+    border: 1px solid var(--ink);
 }
 
 .room-intro p {
     font-family: 'Playfair Display', serif;
-    font-size: 20px;
+    font-size: 22px;
     font-style: italic;
+    line-height: 1.5;
 }
 
 .room-intro span {
-    color: var(--olive);
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    color: var(--burgundy);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
 }
+
+/* GAME NAVIGATION */
 
 .room-nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 35px 0;
-    padding: 15px 0;
-    border-block: 1px solid var(--line);
+    gap: 10px;
+    margin: 45px 0;
+    padding: 18px 8px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
 }
 
 .room-nav a {
-    padding: 8px 12px;
-    border-radius: 20px;
+    padding: 9px 13px;
+    color: var(--burgundy);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 1px;
     text-decoration: none;
+    text-transform: uppercase;
+    transition: .2s ease;
 }
 
 .room-nav a:hover {
-    background: var(--burgundy);
-    color: var(--cream);
+    background: var(--red);
+    color: white;
+    transform: rotate(-3deg) translateY(-3px);
 }
 
+/* SECTION HEADINGS */
+
 .room-heading {
+    position: relative;
     text-align: center;
-    margin: 60px 0 35px;
+    margin: 75px 0 40px;
 }
 
 .room-heading h2 {
     display: inline-block;
+    border-bottom: 3px solid var(--ink);
+    transform: rotate(-1deg);
 }
+
+.room-heading h2::after {
+    content: "✳";
+    color: var(--red);
+}
+
+/* GAME GRID */
 
 .game-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 28px;
 }
 
 .game-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 240px;
-    padding: 25px;
+    min-height: 270px;
+    padding: 28px;
     background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: 7px 8px 0 var(--burgundy);
     text-decoration: none;
-    transition: .25s ease;
+    transition: .3s ease;
+}
+
+.game-card:nth-child(odd) {
+    transform: rotate(-1deg);
+}
+
+.game-card:nth-child(even) {
+    transform: rotate(1.2deg);
+}
+
+.game-card::after {
+    content: "✳";
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    color: var(--red);
+    font-size: 25px;
+    transition: .3s ease;
 }
 
 .game-card:hover {
-    transform: translateY(-7px) rotate(-1deg);
-    background: #fffaf0;
+    transform: translateY(-9px) rotate(0deg);
+    box-shadow: 12px 13px 0 var(--burgundy);
+    background: var(--yellow);
+    color: var(--ink);
+}
+
+.game-card:hover::after {
+    transform: rotate(90deg) scale(1.3);
 }
 
 .featured-game {
     background: var(--burgundy);
     color: var(--cream);
+    box-shadow: 7px 8px 0 var(--yellow);
 }
 
 .featured-game:hover {
-    background: var(--burgundy-dark);
-    color: var(--cream);
+    background: var(--red);
+    color: white;
 }
 
 .game-number {
-    font-size: 9px;
-    font-weight: 800;
+    font-size: 10px;
+    font-weight: 900;
     letter-spacing: 2px;
     opacity: .8;
 }
 
 .game-symbol {
-    margin-top: 15px;
+    margin-top: 17px;
+    color: var(--red);
     font-family: Georgia, serif;
-    font-size: 35px;
-    color: var(--gold);
+    font-size: 42px;
 }
 
 .game-card h2 {
     margin: 10px 0;
     padding: 0;
     border: 0;
-    font-size: 25px;
+    font-size: 29px;
+    line-height: 1.1;
 }
 
 .game-card h2::after {
     display: none;
+}
+
+.featured-game .game-symbol {
+    color: var(--yellow);
 }
 
 .featured-game h2,
@@ -152,64 +230,97 @@
 }
 
 .game-card p {
+    margin: 7px 0 22px;
     font-size: 13px;
-    margin: 5px 0 20px;
+    line-height: 1.7;
 }
 
 .game-action {
     margin-top: auto;
+    color: var(--red);
     font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
 }
 
+.featured-game .game-action {
+    color: var(--yellow);
+}
+
+/* INTERACTIVE GAMES */
+
 .interactive-section {
-    margin: 90px auto;
-    max-width: 850px;
+    max-width: 880px;
+    margin: 100px auto;
     scroll-margin-top: 25px;
 }
 
 .interactive-section > h2 {
-    margin-top: 5px;
+    margin-top: 8px;
+    font-size: clamp(30px, 5vw, 48px);
 }
 
 .section-description {
     color: var(--muted);
+    font-size: 14px;
 }
+
+/* PAPER PANELS */
 
 .paper-panel {
     position: relative;
-    margin-top: 25px;
-    padding: 35px;
+    margin-top: 30px;
+    padding: 40px;
     background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    border: 2px solid var(--ink);
+    box-shadow: 9px 10px 0 var(--burgundy);
+}
+
+.paper-panel::before {
+    content: "FILED UNDER: LITERARY DRAMA";
+    position: absolute;
+    top: -14px;
+    left: 22px;
+    padding: 5px 12px;
+    background: var(--yellow);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    transform: rotate(-2deg);
 }
 
 .paper-panel h3 {
     color: var(--burgundy);
     font-family: 'Playfair Display', serif;
-    font-size: 27px;
+    font-size: 30px;
     letter-spacing: 0;
     text-align: left;
     text-transform: none;
-    line-height: 1.35;
+    line-height: 1.3;
 }
+
+/* LABELS */
 
 .case-label {
     display: inline-block;
-    color: var(--olive);
+    padding: 5px 9px;
+    color: white;
+    background: var(--red);
     font-size: 9px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
-    border-bottom: 2px solid var(--gold);
-    padding-bottom: 5px;
+    transform: rotate(-2deg);
 }
 
+/* CHARGES */
+
 .charges {
+    margin: 28px 0;
+    padding: 22px;
     background: var(--beige);
-    padding: 20px;
-    margin: 25px 0;
+    border-left: 5px solid var(--red);
 }
 
 .charges strong,
@@ -218,14 +329,18 @@
 }
 
 .charges li {
-    margin: 8px 0;
+    margin: 9px 0;
 }
 
+/* QUESTIONS */
+
 .question {
-    margin-top: 30px;
+    margin-top: 32px;
+    color: var(--burgundy);
     font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.4;
     text-align: center;
 }
 
@@ -233,55 +348,62 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 15px;
+    margin-top: 25px;
 }
 
 .choice-btn {
-    min-width: 140px;
+    min-width: 145px;
 }
+
+/* BUTTONS */
 
 .secondary-button {
     background: var(--olive);
-    border-color: var(--olive);
+    border-color: var(--ink);
     margin: 8px;
 }
 
+/* RESULTS */
+
 .game-result {
     display: none;
-    margin-top: 25px;
-    padding: 18px;
-    background: var(--beige);
-    border-left: 4px solid var(--olive);
+    margin-top: 30px;
+    padding: 23px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
     text-align: center;
-    font-weight: 700;
-    animation: resultEnter .35s ease;
+    font-weight: 800;
 }
 
 .game-result.visible {
     display: block;
+    animation: resultEnter .4s cubic-bezier(.2,.8,.2,1);
 }
 
 @keyframes resultEnter {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(15px) rotate(-2deg);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) rotate(0);
     }
 }
 
+/* CLUES */
+
 .clue {
-    padding: 15px 0;
+    padding: 18px 0;
     border-bottom: 1px dashed var(--line);
 }
 
 .clue span {
-    color: var(--olive);
+    color: var(--red);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
@@ -290,39 +412,43 @@
     font-size: 14px;
 }
 
+/* MYSTERY CARD */
+
 .mystery-card {
     position: relative;
-    padding: 45px 30px;
-    margin-top: 25px;
+    margin-top: 30px;
+    padding: 50px 30px;
     background: var(--burgundy-dark);
     color: var(--cream);
+    border: 2px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--yellow);
     text-align: center;
-    box-shadow: 8px 8px 0 var(--beige);
+    transform: rotate(-.5deg);
 }
 
 .mystery-stamp {
     display: inline-block;
-    padding: 7px 15px;
-    border: 1px solid var(--gold);
-    color: var(--gold);
+    padding: 8px 16px;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 3px;
     transform: rotate(-5deg);
 }
 
 .mystery-small {
     margin-top: 35px;
-    color: var(--gold);
+    color: var(--yellow);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 3px;
 }
 
 .mystery-card h3 {
     color: var(--cream);
     font-family: 'Playfair Display', serif;
-    font-size: 27px;
+    font-size: 30px;
     letter-spacing: 0;
     text-transform: none;
 }
@@ -332,7 +458,7 @@
 }
 
 .mystery-hint {
-    color: var(--gold);
+    color: var(--yellow);
     font-style: italic;
 }
 
@@ -341,25 +467,33 @@
     color: var(--ink);
 }
 
+/* QUIZ OPTIONS */
+
 .quiz-options {
     display: grid;
-    gap: 12px;
-    margin-top: 25px;
+    gap: 14px;
+    margin-top: 28px;
 }
 
 .quiz-option {
     width: 100%;
-    border-radius: 5px;
+    border-radius: 2px;
     text-align: left;
     text-transform: none;
     letter-spacing: 0;
 }
 
+/* COMMUNITY */
+
 .community-section {
-    margin: 80px auto 50px;
-    padding: 40px;
-    background: var(--beige);
-    border-left: 5px solid var(--burgundy);
+    position: relative;
+    margin: 90px auto 55px;
+    padding: 45px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-left: 9px solid var(--red);
+    box-shadow: 8px 8px 0 var(--ink);
+    transform: rotate(.5deg);
 }
 
 .community-section h2 {
@@ -370,57 +504,97 @@
     display: inline-block;
     margin-top: 15px;
     font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
     text-decoration: none;
+    border-bottom: 2px solid var(--red);
 }
 
+/* FOOTER */
+
 .room-footer {
-    padding: 30px 10px;
-    margin-top: 60px;
-    border-top: 1px solid var(--line);
+    padding: 35px 10px;
+    margin-top: 70px;
+    border-top: 2px solid var(--ink);
     text-align: center;
 }
 
 .room-footer p {
-    color: var(--olive);
+    color: var(--red);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
 .room-footer a {
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     text-decoration: none;
 }
 
+/* MOBILE */
+
 @media (max-width: 650px) {
+    .room-header h1 {
+        letter-spacing: -2px;
+    }
+
+    .room-intro {
+        padding: 30px 20px;
+    }
+
+    .room-intro p {
+        font-size: 18px;
+    }
+
     .game-grid {
         grid-template-columns: 1fr;
+        gap: 25px;
     }
 
     .game-card {
-        min-height: 210px;
+        min-height: 225px;
+        padding: 25px;
     }
 
     .paper-panel {
-        padding: 23px 18px;
+        padding: 28px 19px;
+    }
+
+    .paper-panel h3 {
+        font-size: 25px;
     }
 
     .mystery-card {
-        padding: 35px 18px;
+        padding: 38px 18px;
     }
 
     .community-section {
-        padding: 25px 20px;
+        padding: 28px 20px;
     }
 
     .interactive-section {
-        margin: 65px auto;
+        margin: 75px auto;
+    }
+
+    .choice-row {
+        flex-direction: column;
     }
 
     .choice-row button {
         width: 100%;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
