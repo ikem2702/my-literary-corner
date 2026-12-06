@@ -2,526 +2,68 @@
    THE READING ROOM — REFINED PROPORTIONS
    Same palette, composition and scrapbook/editorial language.
 ========================================== */
-
-.reading-room-page .container {
-    max-width: 1080px;
-    padding: 28px 30px 62px;
-}
-
-.reading-room-page .rr-topline {
-    gap: 10px;
-    font-size: 8px;
-}
-
-.reading-room-page .rr-masthead {
-    min-height: 176px;
-}
-
-.reading-room-page .rr-title-wrap h1 {
-    font-size: clamp(54px, 8vw, 100px);
-    letter-spacing: -5px;
-}
-
-.reading-room-page .rr-header-note {
-    max-width: 205px;
-}
-
-.reading-room-page .rr-header-note p {
-    font-size: 14px;
-    line-height: 1.45;
-}
-
-.reading-room-page .rr-stamp {
-    padding: 6px 10px;
-    font-size: 9px;
-}
-
-.reading-room-page .rr-subtitle-row {
-    padding: 13px 0;
-}
-
-.reading-room-page .rr-subtitle-row h2 {
-    font-size: 19px;
-}
-
-.reading-room-page .room-nav {
-    gap: 22px;
-    padding: 12px 2%;
-}
-
-.reading-room-page .room-nav a {
-    font-size: 10px;
-    padding: 7px 9px;
-}
-
-.reading-room-page .rr-opening {
-    gap: 24px;
-    padding: 48px 2% 42px;
-}
-
-.reading-room-page .rr-opening-copy h2 {
-    font-size: clamp(43px, 5.5vw, 68px);
-    letter-spacing: -3px;
-}
-
-.reading-room-page .rr-opening-copy > p:not(.rr-eyebrow) {
-    max-width: 430px;
-    font-size: 15px;
-    line-height: 1.75;
-}
-
-.reading-room-page .rr-cta {
-    padding: 12px 16px;
-    font-size: 9px;
-}
-
-.reading-room-page .rr-handwriting {
-    font-size: 20px;
-}
-
-.reading-room-page .rr-opening-art {
-    min-height: 340px;
-}
-
-.reading-room-page .rr-art-red {
-    width: 75%;
-    min-height: 230px;
-    padding: 22px;
-}
-
-.reading-room-page .rr-art-red strong {
-    font-size: clamp(35px, 4.5vw, 55px);
-}
-
-.reading-room-page .rr-art-yellow {
-    width: 43%;
-    padding: 15px;
-}
-
-.reading-room-page .rr-art-yellow strong {
-    font-size: 27px;
-}
-
-.reading-room-page .rr-art-circle {
-    width: 68px;
-    height: 68px;
-    font-size: 10px;
-}
-
-.reading-room-page .rr-art-caption,
-.reading-room-page .rr-art-side-note {
-    font-size: 8px;
-}
-
-.reading-room-page .rr-marquee {
-    min-height: 34px;
-    margin: 12px 0 0;
-}
-
-.reading-room-page .rr-marquee span {
-    font-size: 9px;
-}
-
-.reading-room-page .rr-games-section {
-    padding: 54px 2% 60px;
-}
-
-.reading-room-page .rr-section-heading {
-    margin-bottom: 26px;
-}
-
-.reading-room-page .rr-section-heading h2 {
-    font-size: clamp(37px, 5.5vw, 62px);
-}
-
-.reading-room-page .rr-section-heading > p {
-    max-width: 360px;
-    font-size: 14px;
-}
-
-.reading-room-page .game-grid {
-    gap: 17px;
-}
-
-.reading-room-page .game-card {
-    min-height: 235px;
-    padding: 22px;
-}
-
-.reading-room-page .game-card.featured-game {
-    min-height: 250px;
-}
-
-.reading-room-page .game-number {
-    font-size: 9px;
-}
-
-.reading-room-page .game-symbol {
-    font-size: 38px;
-}
-
-.reading-room-page .game-card h2 {
-    font-size: 25px;
-    margin: 15px 0 9px;
-}
-
-.reading-room-page .game-card p {
-    font-size: 13px;
-    line-height: 1.65;
-}
-
-.reading-room-page .game-action {
-    font-size: 9px;
-    margin-top: 16px;
-}
-
-.reading-room-page .rr-card-doodle {
-    font-size: 28px;
-}
-
-.reading-room-page .rr-game-zone {
-    padding: 55px 2%;
-}
-
-.reading-room-page .rr-zone-heading {
-    margin-bottom: 28px;
-}
-
-.reading-room-page .rr-zone-heading h2 {
-    font-size: clamp(38px, 5.5vw, 64px);
-}
-
-.reading-room-page .rr-zone-heading p {
-    max-width: 460px;
-    font-size: 14px;
-}
-
-.reading-room-page .rr-game-panel {
-    margin: 24px 0;
-    padding: 25px;
-}
-
-.reading-room-page .rr-game-index {
-    font-size: 9px;
-}
-
-.reading-room-page .rr-game-panel .eyebrow {
-    font-size: 9px;
-}
-
-.reading-room-page .rr-game-panel > h2 {
-    font-size: 30px;
-}
-
-.reading-room-page .rr-game-panel .section-description {
-    font-size: 14px;
-}
-
+.reading-room-page .container { max-width: 1080px; padding: 28px 30px 62px; }
+.reading-room-page .rr-topline { gap: 10px; font-size: 8px; }
+.reading-room-page .rr-masthead { min-height: 176px; }
+.reading-room-page .rr-title-wrap h1 { font-size: clamp(54px, 8vw, 100px); letter-spacing: -5px; }
+.reading-room-page .rr-header-note { font-size: 13px; }
+.reading-room-page .rr-stamp { min-width: 72px; min-height: 72px; font-size: 10px; }
+.reading-room-page .rr-subtitle-row { padding: 11px 0; }
+.reading-room-page .rr-subtitle-row h2 { font-size: 13px; }
+.reading-room-page .room-nav { gap: 22px; padding: 13px 8px; margin: 20px 0 34px; }
+.reading-room-page .room-nav a { font-size: 9px; padding: 7px 10px; }
+.reading-room-page .rr-opening { gap: 26px; min-height: 390px; padding: 34px 2%; }
+.reading-room-page .rr-opening-copy h2 { font-size: clamp(46px, 6vw, 70px); }
+.reading-room-page .rr-opening-copy p { max-width: 390px; font-size: 14px; }
+.reading-room-page .rr-opening-art { min-height: 350px; }
+.reading-room-page .rr-art-block { padding: 20px; }
+.reading-room-page .rr-art-block strong { font-size: clamp(30px, 4vw, 48px); }
+.reading-room-page .rr-art-circle { width: 78px; height: 78px; font-size: 42px; }
+.reading-room-page .rr-marquee { min-height: 34px; margin: 18px 0 30px; }
+.reading-room-page .rr-games-section { padding: 42px 2%; }
+.reading-room-page .rr-section-heading { margin-bottom: 24px; }
+.reading-room-page .rr-section-heading h2 { font-size: clamp(36px, 5vw, 58px); }
+.reading-room-page .game-grid { gap: 14px; }
+.reading-room-page .game-card { min-height: 160px; padding: 19px; }
+.reading-room-page .game-card h2 { font-size: 20px; }
+.reading-room-page .rr-game-zone { padding: 48px 2%; }
+.reading-room-page .rr-game-panel > h2 { font-size: clamp(30px, 4.5vw, 52px); }
+.reading-room-page .rr-zone-heading h2 { font-size: clamp(38px, 5.5vw, 64px); }
+.reading-room-page .rr-game-panel { padding: 28px; margin: 22px auto; }
 .reading-room-page .paper-panel,
-.reading-room-page .mystery-card {
-    padding: 26px;
-}
-
-.reading-room-page .case-label {
-    font-size: 9px;
-}
-
+.reading-room-page .mystery-card { padding: 28px; }
 .reading-room-page .paper-panel h3,
-.reading-room-page .mystery-card h3 {
-    font-size: 23px;
-    line-height: 1.2;
-}
-
-.reading-room-page .paper-panel > p,
-.reading-room-page .mystery-card > p {
-    font-size: 14px;
-    line-height: 1.75;
-}
-
-.reading-room-page .charges {
-    padding: 17px;
-}
-
-.reading-room-page .charges strong,
-.reading-room-page .clue span {
-    font-size: 9px;
-}
-
-.reading-room-page .charges li {
-    font-size: 13px;
-}
-
-.reading-room-page .question {
-    font-size: 15px;
-}
-
-.reading-room-page .choice-row,
-.reading-room-page .quiz-options,
-.reading-room-page .rr-blind-actions {
-    gap: 10px;
-}
-
+.reading-room-page .mystery-card h3 { font-size: clamp(20px, 2.6vw, 28px); }
+.reading-room-page .paper-panel p,
+.reading-room-page .mystery-card p { font-size: 14px; }
 .reading-room-page .choice-btn,
 .reading-room-page .quiz-option,
-.reading-room-page #blind-yes,
-.reading-room-page #blind-no {
-    padding: 11px 15px;
-    font-size: 9px;
-}
-
-.reading-room-page .game-result.visible {
-    padding: 15px;
-    font-size: 13px;
-}
-
-.reading-room-page .clue {
-    padding: 14px;
-    margin: 12px 0;
-}
-
-.reading-room-page .clue p {
-    font-size: 13px;
-}
-
-.reading-room-page .mystery-card {
-    min-height: 270px;
-}
-
-.reading-room-page .mystery-stamp {
-    font-size: 9px;
-}
-
-.reading-room-page .mystery-small {
-    font-size: 8px;
-}
-
-.reading-room-page .mystery-hint {
-    font-size: 12px;
-}
-
-.reading-room-page .hot-take-panel {
-    padding: 23px;
-}
-
-.reading-room-page .hot-take-panel h3 {
-    font-size: 24px;
-}
-
-.reading-room-page .quiz-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.reading-room-page .quiz-option {
-    min-height: 45px;
-}
-
-.reading-room-page .game-result {
-    margin-top: 17px;
-}
-
-.reading-room-page .community-section {
-    margin-top: 55px;
-    padding: 40px 25px;
-}
-
-.reading-room-page .community-section h2 {
-    font-size: clamp(35px, 5vw, 55px);
-}
-
-.reading-room-page .community-section > p {
-    max-width: 560px;
-    font-size: 14px;
-}
-
-.reading-room-page .community-link {
-    padding: 11px 15px;
-    font-size: 9px;
-}
-
-.reading-room-page .rr-community-star {
-    font-size: 45px;
-}
-
-.reading-room-page .room-footer {
-    padding: 22px 2%;
-    font-size: 9px;
-}
-
-.reading-room-page .rr-footer-name {
-    font-size: 19px;
-}
-
-/* GAME PROGRESS + RESULTS */
-
-.reading-room-page .game-progress {
-    margin-bottom: 9px;
-    color: var(--red);
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-.reading-room-page .game-progress-track {
-    width: 100%;
-    height: 6px;
-    margin-bottom: 24px;
-    overflow: hidden;
-    background: #e2d7c6;
-}
-
-.reading-room-page .game-progress-fill {
-    height: 100%;
-    background: var(--red);
-    transition: width .25s ease;
-}
-
-.reading-room-page .final-score {
-    color: var(--red);
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5vw, 48px);
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-.reading-room-page .result-summary {
-    margin: 20px 0;
-    padding: 16px;
-    border-left: 3px solid var(--olive);
-    background: rgba(101, 112, 75, .08);
-}
-
-.reading-room-page .result-summary p {
-    margin: 8px 0;
-    font-size: 13px;
-}
-
-.reading-room-page .result-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.reading-room-page .result-actions button {
-    min-width: 145px;
-}
-
-.reading-room-page .share-feedback {
-    min-height: 22px;
-    margin-top: 12px;
-    color: var(--olive);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.reading-room-page button:focus-visible,
-.reading-room-page a:focus-visible {
-    outline: 3px solid var(--yellow);
-    outline-offset: 4px;
-}
-
-/* MOBILE REFINEMENT */
-
+.reading-room-page .replay-button { padding: 10px 15px; font-size: 9px; }
+.reading-room-page .community-section { padding: 52px 8%; }
+.reading-room-page .community-section h2 { font-size: clamp(38px, 5vw, 60px); }
+.reading-room-page .community-section p { font-size: 14px; }
+.reading-room-page .room-footer { gap: 14px; padding: 20px 2%; }
+.reading-room-page .room-footer a,
+.reading-room-page .room-footer span { font-size: 9px; }
+.reading-room-page .game-share-button { margin: 16px 10px 0 0; }
+.reading-room-page .share-status { display: block; min-height: 1.5em; margin-top: 10px; font-size: 12px; }
+.reading-room-page button:disabled { cursor: default; opacity: .65; transform: none; }
 @media (max-width: 760px) {
-    .reading-room-page .container {
-        padding: 18px 16px 45px;
-    }
-
-    .reading-room-page .rr-masthead {
-        min-height: 140px;
-    }
-
-    .reading-room-page .rr-title-wrap h1 {
-        font-size: clamp(48px, 13vw, 76px);
-        letter-spacing: -3px;
-    }
-
-    .reading-room-page .rr-header-note p {
-        font-size: 12px;
-    }
-
-    .reading-room-page .room-nav {
-        gap: 8px 13px;
-        padding: 10px 0;
-    }
-
-    .reading-room-page .room-nav a {
-        font-size: 9px;
-        padding: 6px;
-    }
-
-    .reading-room-page .rr-opening {
-        grid-template-columns: 1fr;
-        padding: 35px 2%;
-    }
-
-    .reading-room-page .rr-opening-copy h2 {
-        font-size: clamp(39px, 11vw, 57px);
-    }
-
-    .reading-room-page .rr-opening-art {
-        min-height: 290px;
-    }
-
-    .reading-room-page .rr-art-red {
-        min-height: 200px;
-    }
-
-    .reading-room-page .rr-games-section {
-        padding: 40px 2%;
-    }
-
-    .reading-room-page .game-grid {
-        grid-template-columns: 1fr;
-        gap: 13px;
-    }
-
-    .reading-room-page .game-card,
-    .reading-room-page .game-card.featured-game {
-        min-height: 205px;
-        padding: 20px;
-    }
-
-    .reading-room-page .rr-game-zone {
-        padding: 40px 2%;
-    }
-
-    .reading-room-page .rr-game-panel {
-        padding: 18px;
-    }
-
-    .reading-room-page .paper-panel,
-    .reading-room-page .mystery-card {
-        padding: 19px;
-    }
-
-    .reading-room-page .paper-panel h3,
-    .reading-room-page .mystery-card h3 {
-        font-size: 21px;
-    }
-
-    .reading-room-page .choice-row,
-    .reading-room-page .quiz-options,
-    .reading-room-page .rr-blind-actions {
-        grid-template-columns: 1fr;
-    }
-
-    .reading-room-page .choice-btn,
-    .reading-room-page .quiz-option,
-    .reading-room-page #blind-yes,
-    .reading-room-page #blind-no {
-        width: 100%;
-    }
-
-    .reading-room-page .result-actions {
-        flex-direction: column;
-    }
-
-    .reading-room-page .result-actions button {
-        width: 100%;
-    }
-
-    .reading-room-page .community-section {
-        padding: 30px 18px;
-    }
+  .reading-room-page .container { padding: 18px 16px 42px; }
+  .reading-room-page .rr-masthead { min-height: 140px; }
+  .reading-room-page .rr-title-wrap h1 { font-size: clamp(48px, 13vw, 82px); letter-spacing: -3px; }
+  .reading-room-page .room-nav { gap: 8px 13px; margin: 16px 0 26px; }
+  .reading-room-page .rr-opening { min-height: 0; gap: 14px; padding: 26px 2%; }
+  .reading-room-page .rr-opening-copy h2 { font-size: clamp(42px, 11vw, 60px); }
+  .reading-room-page .rr-opening-art { min-height: 300px; }
+  .reading-room-page .game-grid { gap: 10px; }
+  .reading-room-page .game-card { min-height: 140px; padding: 15px; }
+  .reading-room-page .rr-game-panel,
+  .reading-room-page .paper-panel,
+  .reading-room-page .mystery-card { padding: 20px; }
+  .reading-room-page .community-section { padding: 38px 5%; }
+}
+@media (max-width: 430px) {
+  .reading-room-page .rr-topline span:nth-child(2) { display: none; }
+  .reading-room-page .room-nav { justify-content: flex-start; }
 }
