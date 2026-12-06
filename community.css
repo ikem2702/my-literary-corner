@@ -1,0 +1,281 @@
+
+/* ==========================================
+   MY LITERARY CORNER
+   THE COMMUNITY BOARD
+========================================== */
+
+.community-page {
+    --cb-red: #a52d32;
+    --cb-dark-red: #642629;
+    --cb-yellow: #e9bd55;
+    --cb-olive: #65704b;
+    --cb-paper: #f5efe3;
+    --cb-white: #fffaf0;
+    --cb-ink: #211d1a;
+
+    background: var(--cb-paper);
+    color: var(--cb-ink);
+}
+
+.community-container {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+.community-header {
+    padding-top: 22px;
+}
+
+.community-topline,
+.community-nav,
+.community-footer,
+.comments-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.community-topline {
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--cb-ink);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.community-topline a,
+.community-nav a,
+.community-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.community-topline a:hover,
+.community-nav a:hover,
+.community-footer a:hover {
+    color: var(--cb-red);
+}
+
+.community-masthead {
+    padding: clamp(55px, 9vw, 110px) 0 55px;
+    max-width: 850px;
+}
+
+.community-eyebrow,
+.community-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.community-masthead h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 9vw, 100px);
+    line-height: .91;
+    letter-spacing: -5px;
+    margin: 20px 0;
+}
+
+.community-masthead h1 em,
+.community-welcome h2 em,
+.discussion-heading h2 em,
+.community-closing h2 em {
+    color: var(--cb-red);
+    font-weight: 400;
+}
+
+.community-intro {
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.community-nav {
+    padding: 17px 0;
+    border-top: 1px solid var(--cb-ink);
+    border-bottom: 1px solid var(--cb-ink);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.community-welcome {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    padding: 90px 0;
+    border-bottom: 1px solid var(--cb-ink);
+}
+
+.community-welcome h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(43px, 6vw, 68px);
+    line-height: .98;
+    margin: 22px 0;
+}
+
+.community-welcome-copy {
+    align-self: center;
+    max-width: 470px;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.community-handwriting {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--cb-red);
+    font-family: cursive;
+    font-size: 19px;
+    transform: rotate(-3deg);
+}
+
+.discussion-section {
+    padding: 85px 0;
+}
+
+.discussion-heading {
+    max-width: 750px;
+    margin-bottom: 40px;
+}
+
+.discussion-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.discussion-heading p {
+    max-width: 520px;
+    line-height: 1.7;
+}
+
+.discussion-prompts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 35px 0 65px;
+}
+
+.prompt-card {
+    background: var(--cb-white);
+    border: 1px solid rgba(33, 29, 26, .2);
+    padding: 25px 20px;
+    min-height: 155px;
+}
+
+.prompt-card:nth-child(2) {
+    background: var(--cb-yellow);
+}
+
+.prompt-card:nth-child(3) {
+    background: var(--cb-dark-red);
+    color: var(--cb-white);
+}
+
+.prompt-card span {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.prompt-card h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.25;
+    margin-top: 25px;
+}
+
+.community-comments {
+    background: var(--cb-white);
+    border: 1px solid rgba(33, 29, 26, .25);
+    padding: clamp(18px, 4vw, 35px);
+    min-height: 280px;
+}
+
+.comments-heading {
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(33, 29, 26, .25);
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 800;
+}
+
+.community-closing {
+    background: var(--cb-dark-red);
+    color: var(--cb-white);
+    text-align: center;
+    padding: 65px 20px;
+    margin-bottom: 45px;
+}
+
+.community-closing > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.community-closing h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 60px);
+    line-height: 1;
+    margin: 25px 0;
+}
+
+.community-closing h2 em {
+    color: var(--cb-yellow);
+}
+
+.community-closing a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 13px 20px;
+    border: 1px solid var(--cb-yellow);
+    color: var(--cb-white);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.community-closing a:hover {
+    background: var(--cb-yellow);
+    color: var(--cb-dark-red);
+}
+
+.community-footer {
+    border-top: 1px solid var(--cb-ink);
+    padding: 20px 0 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+    .community-welcome {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 60px 0;
+    }
+
+    .discussion-prompts {
+        grid-template-columns: 1fr;
+    }
+
+    .community-masthead h1 {
+        letter-spacing: -2px;
+    }
+
+    .community-topline,
+    .community-nav,
+    .community-footer {
+        gap: 12px;
+    }
+
+    .community-nav {
+        justify-content: flex-start;
+    }
+}
