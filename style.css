@@ -1,10 +1,10 @@
 
 /* =========================================
    MY LITERARY CORNER
-   Editorial magazine meets playful scrapbook
+   THE MAXIMALIST LITERARY SCRAPBOOK
 ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Caveat:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800;900&family=Caveat:wght@500;600;700&display=swap');
 
 :root {
     --cream: #F5F0E6;
@@ -17,7 +17,9 @@
     --ink: #29251F;
     --muted: #807568;
     --line: #C9BBA7;
-    --shadow: 5px 6px 0 rgba(107, 48, 46, 0.12);
+    --red: #C44739;
+    --yellow: #F0C75E;
+    --shadow: 6px 7px 0 rgba(72,32,31,.16);
 }
 
 * {
@@ -30,33 +32,48 @@ html {
 
 body {
     margin: 0;
-    background-color: var(--cream);
-    background-image: radial-gradient(#d8cbb8 0.65px, transparent 0.65px);
-    background-size: 17px 17px;
     color: var(--ink);
+    background-color: var(--cream);
+    background-image:
+        radial-gradient(#cbbda8 0.7px, transparent 0.7px),
+        linear-gradient(90deg, transparent 49.8%, rgba(107,48,46,.025) 50%, transparent 50.2%);
+    background-size: 15px 15px, 100% 100%;
     font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
     overflow-x: hidden;
-    animation: pageEnter 0.8s ease both;
+    animation: pageEnter .7s ease both;
 }
 
 @keyframes pageEnter {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* PAGE LAYOUT */
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes slowSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wiggle {
+    0%,100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* PAGE */
 
 .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 35px 35px 70px;
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 35px 75px;
     position: relative;
 }
 
@@ -64,103 +81,89 @@ main {
     position: relative;
 }
 
-/* DECORATIVE SCRAPBOOK DETAILS */
+/* DECORATIVE DETAILS */
 
 .container::before {
     content: "✳";
     position: absolute;
-    top: 145px;
-    left: -18px;
-    color: var(--gold);
-    font-size: 38px;
-    transform: rotate(-15deg);
-    animation: slowSpin 14s linear infinite;
+    top: 150px;
+    left: -15px;
+    color: var(--red);
+    font-size: 42px;
+    animation: slowSpin 18s linear infinite;
     pointer-events: none;
 }
 
 .container::after {
     content: "✦";
     position: absolute;
-    top: 390px;
-    right: -12px;
-    color: var(--burgundy);
-    font-size: 27px;
+    top: 420px;
+    right: -10px;
+    color: var(--gold);
+    font-size: 35px;
     animation: float 4s ease-in-out infinite;
     pointer-events: none;
 }
 
-@keyframes slowSpin {
-    to { transform: rotate(345deg); }
-}
+/* HEADINGS */
 
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-8deg); }
-    50% { transform: translateY(-12px) rotate(8deg); }
+h1, h2, h3 {
+    position: relative;
 }
-
-/* MAIN TITLE */
 
 h1 {
     color: var(--burgundy);
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(42px, 7vw, 76px);
-    line-height: 1.05;
+    font-size: clamp(44px, 8vw, 86px);
+    line-height: 1;
+    letter-spacing: -3px;
     text-align: center;
-    letter-spacing: -2px;
-    margin: 35px 0 15px;
-    position: relative;
+    margin: 40px 0 20px;
 }
 
 h1::after {
     content: "✳";
     display: inline-block;
-    color: var(--gold);
-    font-family: Georgia, serif;
-    font-size: 0.45em;
+    color: var(--red);
+    font-size: .35em;
     vertical-align: top;
     margin-left: 10px;
     animation: slowSpin 15s linear infinite;
 }
 
-/* SMALL EDITORIAL SUBHEADINGS */
+h2 {
+    color: var(--burgundy);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(27px, 4vw, 40px);
+    line-height: 1.15;
+    margin: 45px 0 22px;
+    padding-bottom: 13px;
+    border-bottom: 2px solid var(--ink);
+}
+
+h2::after {
+    content: "✦";
+    color: var(--red);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-left: 10px;
+}
 
 h3 {
     color: var(--olive);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 4px;
     text-align: center;
     text-transform: uppercase;
     margin: 15px 0 30px;
 }
 
-h2 {
-    color: var(--burgundy);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(25px, 4vw, 36px);
-    line-height: 1.2;
-    margin-top: 40px;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-}
-
-h2::after {
-    content: "✦";
-    color: var(--gold);
-    font-family: Georgia, serif;
-    font-size: 16px;
-    margin-left: 10px;
-}
-
-/* BODY TEXT */
-
 p {
-    font-size: 16px;
-    line-height: 1.9;
     max-width: 800px;
     margin: 18px auto;
+    font-size: 16px;
+    line-height: 1.9;
 }
 
 strong {
@@ -174,103 +177,118 @@ nav {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 9px;
     padding: 18px 10px;
-    margin: 28px 0 40px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    margin: 30px 0 45px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
 }
 
 nav a {
     color: var(--burgundy);
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 11px;
+    font-weight: 900;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 8px 13px;
-    border-radius: 30px;
-    transition: all 0.25s ease;
+    padding: 9px 14px;
     position: relative;
+    transition: .25s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 4px;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0) rotate(-2deg);
+    transition: transform .25s ease;
 }
 
 nav a:hover {
-    background: var(--burgundy);
-    color: var(--cream);
+    color: var(--red);
     transform: translateY(-3px) rotate(-2deg);
 }
 
-/* WELCOME / INTRO AREA */
+nav a:hover::after {
+    transform: scaleX(1) rotate(-2deg);
+}
+
+/* WELCOME */
 
 .welcome {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 50px 30px;
-    margin: 35px auto;
-    max-width: 900px;
-    text-align: center;
     position: relative;
-    box-shadow: var(--shadow);
-    transform: rotate(-0.5deg);
+    max-width: 920px;
+    margin: 45px auto;
+    padding: 65px 35px;
+    text-align: center;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 9px 10px 0 var(--burgundy);
+    transform: rotate(-.6deg);
 }
 
 .welcome::before {
-    content: "THE CULTURE EDIT";
+    content: "THE CULTURE EDIT ★";
     position: absolute;
-    top: -13px;
-    left: 25px;
-    background: var(--gold);
+    top: -17px;
+    left: 30px;
+    padding: 7px 15px;
+    background: var(--yellow);
     color: var(--ink);
-    padding: 5px 13px;
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 900;
     letter-spacing: 2px;
-    transform: rotate(-3deg);
+    transform: rotate(-4deg);
+    border: 1px solid var(--ink);
 }
 
 .welcome::after {
-    content: "✧";
+    content: "P.S. KEEP READING!";
     position: absolute;
-    right: 22px;
-    bottom: 8px;
-    color: var(--burgundy);
-    font-size: 36px;
-    animation: float 3.5s ease-in-out infinite;
+    right: 18px;
+    bottom: 10px;
+    color: var(--red);
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    transform: rotate(-7deg);
+    animation: wiggle 3s ease-in-out infinite;
 }
 
 .welcome p {
     color: var(--olive);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 19px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
     font-style: italic;
 }
 
-/* ARTICLE / BOOK CARDS */
+/* BOOKS AND ARTICLES */
 
 .book {
+    position: relative;
+    max-width: 880px;
+    margin: 40px auto;
+    padding: 32px;
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 30px;
-    margin: 35px auto;
-    max-width: 850px;
-    position: relative;
     box-shadow: var(--shadow);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: .3s ease;
 }
 
 .book:nth-of-type(even) {
-    transform: rotate(0.35deg);
+    transform: rotate(.5deg);
 }
 
 .book:nth-of-type(odd) {
-    transform: rotate(-0.35deg);
+    transform: rotate(-.5deg);
 }
 
 .book:hover {
-    transform: translateY(-7px) rotate(0deg);
-    box-shadow: 8px 12px 0 rgba(107, 48, 46, 0.13);
+    transform: translateY(-7px) rotate(0);
+    box-shadow: 10px 13px 0 rgba(72,32,31,.18);
 }
 
 .book::before {
@@ -278,17 +296,14 @@ nav a:hover {
     position: absolute;
     top: 12px;
     right: 17px;
-    color: var(--gold);
-    font-size: 25px;
-    transform: rotate(12deg);
+    color: var(--red);
+    font-size: 28px;
+    animation: wiggle 4s infinite;
 }
-
-/* ARTICLE HEADINGS */
 
 article h1 {
     text-align: left;
-    font-size: clamp(38px, 6vw, 64px);
-    margin-top: 30px;
+    font-size: clamp(38px, 6vw, 65px);
 }
 
 article h1::after {
@@ -304,90 +319,105 @@ article h2 {
 img {
     max-width: 100%;
     height: auto;
-    border-radius: 4px;
+    border-radius: 2px;
 }
 
 .book img,
 article img {
     display: block;
     margin: 25px auto;
-    box-shadow: 6px 7px 0 var(--beige);
-    transition: transform 0.3s ease;
+    box-shadow: 7px 8px 0 var(--gold);
+    transition: .3s ease;
 }
 
 .book img:hover,
 article img:hover {
-    transform: rotate(1deg) scale(1.02);
+    transform: rotate(1deg) scale(1.025);
 }
 
 /* LINKS */
 
 a {
     color: var(--burgundy);
-    transition: color 0.2s ease;
+    transition: color .2s ease;
 }
 
 a:hover {
-    color: var(--olive);
+    color: var(--red);
 }
 
-/* BUTTONS AND INTERACTIVE ELEMENTS */
+/* BUTTONS */
 
 button {
     background: var(--burgundy);
     color: var(--cream);
-    border: 1px solid var(--burgundy);
-    border-radius: 30px;
-    padding: 12px 23px;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    padding: 13px 24px;
     font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     cursor: pointer;
-    transition: all 0.25s ease;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: .2s ease;
 }
 
 button:hover {
-    background: var(--gold);
+    background: var(--yellow);
     color: var(--ink);
-    border-color: var(--gold);
-    transform: translateY(-3px) rotate(-1deg);
+    transform: translate(-2px,-3px) rotate(-2deg);
+    box-shadow: 7px 7px 0 var(--ink);
+}
+
+button:active {
+    transform: translate(2px,2px);
+    box-shadow: 1px 1px 0 var(--ink);
 }
 
 textarea,
 input {
-    background: var(--paper);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 12px;
-    font-family: 'DM Sans', sans-serif;
     max-width: 100%;
+    padding: 12px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
 }
 
-/* ABOUT SECTION */
+/* ABOUT */
 
 #about {
-    background: var(--beige);
-    padding: 35px;
-    margin: 55px auto 20px;
-    border-left: 5px solid var(--burgundy);
     position: relative;
+    margin: 65px auto 25px;
+    padding: 38px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--ink);
+    transform: rotate(.4deg);
 }
 
 #about::after {
-    content: "A NOTE FROM THE EDITOR";
+    content: "A NOTE FROM THE EDITOR ✎";
     display: block;
-    color: var(--olive);
+    margin-top: 20px;
+    color: var(--burgundy);
     font-family: 'Caveat', cursive;
-    font-size: 21px;
+    font-size: 23px;
     text-align: right;
-    margin-top: 15px;
     transform: rotate(-2deg);
 }
 
-/* SMALL SCREEN ADJUSTMENTS */
+/* SELECTION */
+
+::selection {
+    background: var(--burgundy);
+    color: var(--cream);
+}
+
+/* MOBILE */
 
 @media (max-width: 650px) {
     .container {
@@ -395,26 +425,31 @@ input {
     }
 
     h1 {
-        letter-spacing: -1px;
-        margin-top: 25px;
+        font-size: clamp(40px, 12vw, 65px);
+        letter-spacing: -2px;
     }
 
     nav {
-        gap: 4px;
+        gap: 3px;
         margin: 20px 0 30px;
     }
 
     nav a {
-        font-size: 10px;
-        padding: 8px 9px;
+        font-size: 9px;
+        padding: 8px;
     }
 
     .welcome {
-        padding: 40px 20px;
+        padding: 45px 20px;
+        box-shadow: 6px 7px 0 var(--burgundy);
+    }
+
+    .welcome p {
+        font-size: 17px;
     }
 
     .book {
-        padding: 22px;
+        padding: 23px 19px;
     }
 
     #about {
@@ -432,15 +467,15 @@ input {
     }
 }
 
-/* ACCESSIBILITY: RESPECT REDUCED MOTION */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+        transition-duration: .01ms !important;
     }
 }
