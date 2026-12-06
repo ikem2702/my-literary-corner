@@ -1,4 +1,3 @@
-
 /* ==========================================
    THE READING ROOM — INTERACTIVE GAME ENGINE
    Six games. Five rounds each. Fresh replay.
@@ -364,6 +363,11 @@ function renderRound(gameId) {
   );
 
   const progressBar = makeElement("div", "game-progress-track");
+  progressBar.setAttribute("role", "progressbar");
+  progressBar.setAttribute("aria-label", `${config.title} progress`);
+  progressBar.setAttribute("aria-valuemin", "0");
+  progressBar.setAttribute("aria-valuemax", String(state.rounds.length));
+  progressBar.setAttribute("aria-valuenow", String(state.current + 1));
   const progressFill = makeElement("div", "game-progress-fill");
 
   progressFill.style.width =
@@ -414,28 +418,16 @@ function addChoices(panel, options, callback, quiz = false) {
   panel.appendChild(container);
 }
 
-function addResponse(panel, message) {
-  panel.appendChild(
-    makeElement("div", "game-result visible", message)
-  );
+function addResponse(panel, message, gameId) {
+  panel.appendChild(makeElement("div", "game-result visible", message));
 
-  const next = makeElement(
-    "button",
-    "replay-button",
-    "NEXT ROUND →"
-  );
-
+  const next = makeElement("button", "replay-button", "NEXT ROUND →");
   next.type = "button";
   next.style.marginTop = "18px";
-
   next.addEventListener("click", () => {
-    const gameId = Object.keys(gameStates).find(id => {
-      return getPanel(GAME_CONFIG[id].section) === panel;
-    });
-
-    if (!gameId) return;
-
-    gameStates[gameId].current++;
+    const state = gameStates[gameId];
+    if (!state) return;
+    state.current++;
     renderRound(gameId);
   });
 
@@ -460,8 +452,8 @@ function renderOpinion(panel, round, gameId) {
   addChoices(panel, round.options, index => {
     const response = round.responses[index];
 
-    gameStates[gameId].answers.push(round.options[index]);
-    addResponse(panel, response);
+    gameStates[gameId].answers.push({ prompt: round.title, choice: round.options[index] });
+    addResponse(panel, response, gameId);
   });
 }
 
@@ -498,8 +490,8 @@ function renderTBR(panel, round) {
       "Your TBR list remains protected. Not every book is for everyone."
     ];
 
-    gameStates.tbr.answers.push(index);
-    addResponse(panel, messages[index]);
+    gameStates.tbr.answers.push({ prompt: round.title, choice: index === 0 ? "ADD TO MY TBR" : "NOT CONVINCED" });
+    addResponse(panel, messages[index], "tbr");
   });
 }
 
@@ -521,8 +513,8 @@ function renderBlind(panel, round) {
       ? `BRAVE CHOICE! ${round.reveal}`
       : "Fair enough. Sometimes a reader needs a little more information.";
 
-    gameStates.blind.answers.push(index);
-    addResponse(panel, message);
+    gameStates.blind.answers.push({ prompt: round.title, choice: index === 0 ? "I'D TAKE THE CHANCE" : "NOT MY KIND OF BOOK" });
+    addResponse(panel, message, "blind");
   });
 }
 
@@ -539,8 +531,8 @@ function renderHot(panel, round) {
   );
 
   addChoices(panel, ["VALID TAKE", "BAD TAKE"], index => {
-    gameStates.hot.answers.push(index);
-    addResponse(panel, round.responses[index]);
+    gameStates.hot.answers.push({ prompt: round.statement, choice: index === 0 ? "VALID TAKE" : "BAD TAKE" });
+    addResponse(panel, round.responses[index], "hot");
   });
 }
 
@@ -570,16 +562,24 @@ function renderQuiz(panel, round) {
         item.disabled = true;
       });
 
+      gameStates.guess.answers.push({
+        prompt: round.question,
+        choice: option.text,
+        correct: option.correct
+      });
+
       if (option.correct) {
         gameStates.guess.score++;
         addResponse(
           panel,
-          `CORRECT! 🎉 ${round.explanation}`
+          `CORRECT! 🎉 ${round.explanation}`,
+          "guess"
         );
       } else {
         addResponse(
           panel,
-          `NOT QUITE! ${round.explanation}`
+          `NOT QUITE! ${round.explanation}`,
+          "guess"
         );
       }
     });
@@ -590,6 +590,77 @@ function renderQuiz(panel, round) {
   panel.appendChild(container);
 }
 
+
+/* ==========================================
+   SHAREABLE RESULTS
+========================================== */
+
+function buildShareText(gameId) {
+  const config = GAME_CONFIG[gameId];
+  const state = gameStates[gameId];
+  const sectionUrl = `${window.location.origin}${window.location.pathname}#${config.section}`;
+  const lines = [`I just played ${config.title} on My Literary Corner!`];
+
+  if (config.type === "quiz") {
+    lines.push(`My score: ${state.score}/${state.rounds.length}.`);
+  } else {
+    lines.push(`I completed ${state.rounds.length} rounds.`);
+  }
+
+  if (state.answers.length) {
+    lines.push("My answers:");
+    state.answers.forEach((answer, index) => {
+      const marker = answer.correct === undefined ? "" : (answer.correct ? " ✓" : " ✗");
+      lines.push(`${index + 1}. ${answer.prompt} — ${answer.choice}${marker}`);
+    });
+  }
+
+  lines.push(`Play here: ${sectionUrl}`);
+  return lines.join("\n");
+}
+
+async function shareGameResult(gameId, button, status) {
+  const text = buildShareText(gameId);
+  const shareData = { title: "My Literary Corner", text, url: window.location.href.split("#")[0] + `#${GAME_CONFIG[gameId].section}` };
+
+  button.disabled = true;
+  status.textContent = "Preparing your result…";
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+      status.textContent = "Your result is ready to share.";
+      return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      status.textContent = "Result copied. Paste it wherever you want to share it.";
+      return;
+    }
+
+    const temporary = makeElement("textarea");
+    temporary.value = text;
+    temporary.setAttribute("readonly", "");
+    temporary.style.position = "fixed";
+    temporary.style.opacity = "0";
+    document.body.appendChild(temporary);
+    temporary.select();
+    const copied = document.execCommand("copy");
+    temporary.remove();
+    status.textContent = copied
+      ? "Result copied. Paste it wherever you want to share it."
+      : "Sharing is unavailable in this browser. You can still screenshot your result.";
+  } catch (error) {
+    if (error && error.name === "AbortError") {
+      status.textContent = "Share cancelled.";
+    } else {
+      status.textContent = "Could not share automatically. Try screenshotting your result.";
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
 
 /* ==========================================
    FINAL RESULTS + REPLAY
@@ -643,7 +714,7 @@ function showFinalResult(gameId) {
       makeElement(
         "p",
         "",
-        "Your opinions have been recorded for this session. The debate continues!"
+        "Your choices are included in this session's result. The debate continues!"
       )
     );
   }
@@ -657,7 +728,14 @@ function showFinalResult(gameId) {
   replay.type = "button";
   replay.addEventListener("click", () => startGame(gameId));
 
-  panel.appendChild(replay);
+  const share = makeElement("button", "replay-button game-share-button", "SHARE MY RESULT ↗");
+  share.type = "button";
+  share.addEventListener("click", () => shareGameResult(gameId, share, status));
+
+  const status = makeElement("span", "share-status");
+  status.setAttribute("aria-live", "polite");
+
+  panel.append(replay, share, status);
 }
 
 
