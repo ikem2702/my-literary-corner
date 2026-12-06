@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Reading Room | My Literary Corner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reading-room.css">
+</head>
+<body>
+<div class="container">
+
+    <header class="room-header">
+        <a class="back-link" href="index.html">← BACK TO THE PUBLICATION</a>
+
+        <p class="eyebrow">MY LITERARY CORNER PRESENTS</p>
+        <h1>THE READING ROOM<span>✳</span></h1>
+        <h3>READ. JUDGE. DEBATE. REPEAT.</h3>
+
+        <div class="room-intro">
+            <p>
+                A playground for readers, literary critics and people
+                with very strong opinions about fictional characters.
+            </p>
+            <span>EST. 2026 · OPEN TO ALL READERS</span>
+        </div>
+    </header>
+
+    <nav class="room-nav">
+        <a href="index.html">Home</a>
+        <a href="#games">The Games</a>
+        <a href="#verdict">The Verdict</a>
+        <a href="#community">The Community</a>
+    </nav>
+
+    <main>
+
+        <section class="room-heading" id="games">
+            <p class="eyebrow">THE ENTERTAINMENT SECTION</p>
+            <h2>Something to play?</h2>
+            <p>Six ways to exercise your literary judgement.</p>
+        </section>
+
+        <div class="game-grid">
+
+            <a class="game-card featured-game" href="#verdict">
+                <span class="game-number">01 / THE COURTROOM</span>
+                <span class="game-symbol">⚖</span>
+                <h2>THE VERDICT</h2>
+                <p>Every book has a case to answer. You're the jury.</p>
+                <span class="game-action">ENTER THE COURT →</span>
+            </a>
+
+            <a class="game-card" href="#tbr">
+                <span class="game-number">02 / THE READING LIST</span>
+                <span class="game-symbol">✳</span>
+                <h2>THE TBR TEST</h2>
+                <p>Would this mysterious book earn a place on your shelf?</p>
+                <span class="game-action">TAKE THE TEST →</span>
+            </a>
+
+            <a class="game-card" href="#blind-date">
+                <span class="game-number">03 / THE MYSTERY SHELF</span>
+                <span class="game-symbol">✉</span>
+                <h2>COVER STORY: UNKNOWN</h2>
+                <p>A book. No cover. No title. Would you take the chance?</p>
+                <span class="game-action">TAKE A CHANCE →</span>
+            </a>
+
+            <a class="game-card" href="#hot-take">
+                <span class="game-number">04 / THE OPINION DESK</span>
+                <span class="game-symbol">!</span>
+                <h2>THE HOT TAKE DESK</h2>
+                <p>Some literary opinions deserve applause. Others deserve questioning.</p>
+                <span class="game-action">JUDGE THE TAKE →</span>
+            </a>
+
+            <a class="game-card" href="#guess">
+                <span class="game-number">05 / THE LITERARY QUIZ</span>
+                <span class="game-symbol">?</span>
+                <h2>WHO SAID THAT?</h2>
+                <p>How well do you really know your books?</p>
+                <span class="game-action">TEST YOUR KNOWLEDGE →</span>
+            </a>
+
+            <a class="game-card" href="#character">
+                <span class="game-number">06 / THE INVESTIGATION</span>
+                <span class="game-symbol">⌕</span>
+                <h2>THE CHARACTER FILES</h2>
+                <p>Examine the evidence. Was the character justified?</p>
+                <span class="game-action">OPEN THE FILE →</span>
+            </a>
+
+        </div>
+
+        <section class="interactive-section" id="verdict">
+            <p class="eyebrow">CASE NO. 001</p>
+            <h2>THE VERDICT</h2>
+            <p class="section-description">
+                The court is now in session. Read the charges and deliver your verdict.
+            </p>
+
+            <div class="paper-panel">
+                <span class="case-label">THE DEFENDANT</span>
+                <h3>The Overrated Novel</h3>
+                <p>
+                    The book has received extraordinary praise, but readers
+                    have accused it of having an unnecessarily slow plot,
+                    frustrating characters and an ending that fails to deliver.
+                </p>
+
+                <div class="charges">
+                    <strong>THE CHARGES</strong>
+                    <ul>
+                        <li>Excessive literary hype</li>
+                        <li>Unnecessarily complicated characters</li>
+                        <li>An underwhelming conclusion</li>
+                    </ul>
+                </div>
+
+                <p class="question">Guilty or not guilty?</p>
+
+                <div class="choice-row">
+                    <button class="choice-btn" data-game="verdict"
+                        data-value="GUILTY">GUILTY</button>
+                    <button class="choice-btn" data-game="verdict"
+                        data-value="NOT GUILTY">NOT GUILTY</button>
+                </div>
+
+                <div class="game-result" id="verdict-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="tbr">
+            <p class="eyebrow">YOUR NEXT POSSIBLE READ</p>
+            <h2>THE TBR TEST</h2>
+            <p class="section-description">
+                No title. No cover. Just the information you need to make a decision.
+            </p>
+
+            <div class="paper-panel">
+                <span class="case-label">BOOK DOSSIER 001</span>
+                <h3>The Return</h3>
+
+                <div class="clue">
+                    <span>01 — THE PLOT</span>
+                    <p>
+                        Years after leaving her hometown, a young woman returns
+                        to discover that the people she remembers have entirely
+                        different memories of the past.
+                    </p>
+                </div>
+
+                <div class="clue">
+                    <span>02 — THE CHARACTERS</span>
+                    <p>
+                        Complicated, flawed, emotionally guarded and occasionally
+                        difficult to like.
+                    </p>
+                </div>
+
+                <div class="clue">
+                    <span>03 — THE WRITING</span>
+                    <p>
+                        Introspective prose, subtle humour and a slow-building
+                        emotional atmosphere.
+                    </p>
+                </div>
+
+                <p class="question">Does this book pass your test?</p>
+
+                <div class="choice-row">
+                    <button class="choice-btn" data-game="tbr"
+                        data-value="ADD TO MY TBR">ADD TO MY TBR</button>
+                    <button class="choice-btn" data-game="tbr"
+                        data-value="NOT CONVINCED">NOT CONVINCED</button>
+                </div>
+
+                <div class="game-result" id="tbr-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="blind-date">
+            <p class="eyebrow">A LITTLE LITERARY MYSTERY</p>
+            <h2>COVER STORY: UNKNOWN</h2>
+            <p class="section-description">
+                Would you read a book without knowing its identity?
+            </p>
+
+            <div class="mystery-card">
+                <span class="mystery-stamp">CLASSIFIED</span>
+                <p class="mystery-small">YOUR MYSTERY BOOK</p>
+                <h3>A story of love, war and impossible choices.</h3>
+                <p>
+                    Two people are separated by a conflict that transforms
+                    their country, their families and everything they once
+                    believed about home.
+                </p>
+                <p class="mystery-hint">Hint: Historical fiction · Multiple perspectives</p>
+
+                <button id="blind-yes">I'D TAKE THE CHANCE</button>
+                <button id="blind-no" class="secondary-button">NOT MY KIND OF BOOK</button>
+
+                <div class="game-result" id="blind-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="hot-take">
+            <p class="eyebrow">THE OPINION DESK</p>
+            <h2>THE HOT TAKE DESK</h2>
+            <p class="section-description">
+                We have an opinion. Do you agree?
+            </p>
+
+            <div class="paper-panel hot-take-panel">
+                <span class="case-label">TODAY'S OPINION</span>
+                <h3>A beautiful writing style cannot save a boring story.</h3>
+                <p>Is this literary wisdom or an outrageous oversimplification?</p>
+
+                <div class="choice-row">
+                    <button class="choice-btn" data-game="hot"
+                        data-value="VALID">VALID TAKE</button>
+                    <button class="choice-btn" data-game="hot"
+                        data-value="BAD">BAD TAKE</button>
+                </div>
+
+                <div class="game-result" id="hot-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="guess">
+            <p class="eyebrow">TEST YOUR LITERARY MEMORY</p>
+            <h2>WHO SAID THAT?</h2>
+            <p class="section-description">
+                Identify the novel from its description. Three options. One answer.
+            </p>
+
+            <div class="paper-panel">
+                <span class="case-label">QUESTION 001</span>
+                <h3>Which novel follows a young Nigerian woman who moves
+                    to America, navigates identity and eventually returns
+                    to Nigeria?</h3>
+
+                <div class="quiz-options">
+                    <button class="quiz-option" data-answer="wrong">Purple Hibiscus</button>
+                    <button class="quiz-option" data-answer="correct">Americanah</button>
+                    <button class="quiz-option" data-answer="wrong">Half of a Yellow Sun</button>
+                </div>
+
+                <div class="game-result" id="guess-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="interactive-section" id="character">
+            <p class="eyebrow">THE INVESTIGATION</p>
+            <h2>THE CHARACTER FILES</h2>
+            <p class="section-description">
+                Every character has a story. Not every decision deserves defending.
+            </p>
+
+            <div class="paper-panel">
+                <span class="case-label">PERSON OF INTEREST 001</span>
+                <h3>The Unreliable Friend</h3>
+                <p>
+                    A character repeatedly makes decisions that hurt the people
+                    closest to them, but insists that everything was done
+                    for their own protection.
+                </p>
+                <p class="question">How do you classify this character?</p>
+
+                <div class="choice-row">
+                    <button class="choice-btn" data-game="character"
+                        data-value="MISUNDERSTOOD">MISUNDERSTOOD</button>
+                    <button class="choice-btn" data-game="character"
+                        data-value="UNJUSTIFIED">UNJUSTIFIED</button>
+                </div>
+
+                <div class="game-result" id="character-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="community-section" id="community">
+            <p class="eyebrow">A NOTE TO OUR READERS</p>
+            <h2>The Reading Room is yours, too.</h2>
+            <p>
+                Have an opinion worth defending? A character you cannot stand?
+                A book you think everyone should read?
+            </p>
+            <p>Bring your literary arguments. We have room for them.</p>
+            <a href="index.html#about" class="community-link">ABOUT THE PUBLICATION →</a>
+        </section>
+
+    </main>
+
+    <footer class="room-footer">
+        <p>MY LITERARY CORNER · THE READING ROOM</p>
+        <p>READ SOMETHING. QUESTION EVERYTHING.</p>
+        <a href="index.html">RETURN HOME ↑</a>
+    </footer>
+
+</div>
+
+<script src="reading-room.js"></script>
+</body>
+</html>
