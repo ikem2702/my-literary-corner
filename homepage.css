@@ -1087,101 +1087,39 @@
 }
 
 
-/* THE ARCHIVE — HOMEPAGE WAYFINDER */
-.archive-invitation {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    min-height: 285px;
-    margin: 58px 2% 68px;
-    overflow: hidden;
-    border: 1px solid var(--ink);
-    border-radius: 18px;
-    background: var(--white);
+
+
+/* SMALL ARCHIVE BADGE NEAR THE TOP OF THE HOMEPAGE */
+.archive-badge-wrap {
+    display: flex;
+    justify-content: flex-end;
+    padding: 12px 2% 0;
 }
-.archive-invitation-copy {
-    align-self: center;
-    padding: clamp(28px, 5vw, 58px);
-}
-.archive-invitation-kicker,
-.archive-art-label,
-.archive-art-bottom {
-    display: block;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1.6px;
-}
-.archive-invitation-kicker { color: var(--red); }
-.archive-invitation-copy h2 {
-    margin: 15px 0 12px;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 5vw, 62px);
-    line-height: .98;
-    letter-spacing: -2px;
-}
-.archive-invitation-copy h2 em { color: var(--red); font-weight: 500; }
-.archive-invitation-copy p {
-    max-width: 440px;
-    margin: 0 0 22px;
-    font-size: 14px;
-    line-height: 1.75;
-}
-.archive-invitation-link {
+.archive-badge {
     display: inline-flex;
     align-items: center;
-    gap: 22px;
-    padding: 13px 17px;
-    border-radius: 7px;
-    background: var(--red);
-    color: var(--white);
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    transition: transform .2s, background .2s;
-}
-.archive-invitation-link:hover { background: var(--ink); transform: translateY(-3px); }
-.archive-invitation-link span { font-size: 16px; }
-.archive-invitation-art {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    min-height: 285px;
-    padding: 30px;
-    overflow: hidden;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid var(--red);
+    border-radius: 999px;
     background: var(--yellow);
     color: var(--ink);
-}
-.archive-invitation-art strong {
-    position: relative;
-    z-index: 1;
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(43px, 6vw, 76px);
-    line-height: .78;
-    letter-spacing: -4px;
-}
-.archive-invitation-art strong em { color: var(--red); }
-.archive-art-stamp {
-    position: absolute;
-    top: 16%;
-    right: 9%;
-    display: grid;
-    place-content: center;
-    width: 82px;
-    height: 82px;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    background: var(--white);
-    text-align: center;
-    font-size: 10px;
+    font-size: 9px;
     font-weight: 900;
-    line-height: 1.2;
-    transform: rotate(10deg);
+    letter-spacing: .8px;
+    transition: background .2s, transform .2s;
 }
-.archive-art-bottom { position: absolute; bottom: 20px; left: 30px; font-size: 8px; }
+.archive-badge span {
+    color: var(--red);
+}
+.archive-badge b {
+    font-size: 14px;
+}
+.archive-badge:hover {
+    background: var(--white);
+    transform: translateY(-2px);
+}
 @media (max-width: 760px) {
-    .archive-invitation { grid-template-columns: 1fr; margin: 42px 2% 50px; }
-    .archive-invitation-copy { padding: 30px 24px; }
-    .archive-invitation-art { min-height: 225px; }
-    .archive-invitation-art strong { font-size: 58px; }
+    .archive-badge-wrap { padding: 10px 2% 0; }
+    .archive-badge { font-size: 8px; padding: 8px 12px; }
 }
