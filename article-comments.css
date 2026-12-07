@@ -1,0 +1,59 @@
+/* Half of a Yellow Sun — readers' discussion */
+.article-comments {
+    box-sizing: border-box;
+    width: min(100% - 32px, 900px);
+    margin: 56px auto 64px;
+    padding: clamp(20px, 4vw, 36px);
+    background: #FFFDF7;
+    border: 1px solid #E8DFD0;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(41, 37, 31, 0.07);
+    overflow: hidden;
+}
+
+.article-comments-heading {
+    margin: 0 0 24px;
+    padding: 0 0 20px;
+    border-bottom: 1px solid #E8DFD0;
+}
+
+.article-comments-kicker {
+    display: block;
+    margin-bottom: 9px;
+    color: #53634A;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.article-comments-heading h2 {
+    margin: 0 0 8px;
+    color: #6B302E;
+    font-family: Georgia, serif;
+    font-size: clamp(1.45rem, 3vw, 1.9rem);
+    font-weight: 600;
+}
+
+.article-comments-heading p {
+    margin: 0;
+    color: #6B6258;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.article-comments iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+    .article-comments {
+        width: calc(100% - 24px);
+        margin: 36px auto 44px;
+        padding: 18px 14px;
+        border-radius: 20px;
+    }
+}
