@@ -1,22 +1,73 @@
 :root {
     color-scheme: light;
+
+    /* My Literary Corner — warm paper, ink and burgundy */
     --color-canvas-default: #E8DFD0;
-    --color-canvas-overlay: #F5F0E6;
-    --color-canvas-inset: #E8DFD0;
+    --color-canvas-overlay: #FFFDF7;
+    --color-canvas-inset: #F5F0E6;
     --color-fg-default: #29251F;
-    --color-fg-muted: #53634A;
+    --color-fg-muted: #807568;
     --color-accent-fg: #6B302E;
-    --color-border-default: #B8AA94;
-    --color-btn-bg: #F5F0E6;
-    --color-btn-border: #B8AA94;
+    --color-border-default: #C9BBA7;
+
+    --color-btn-bg: #FFFDF7;
+    --color-btn-border: #C9BBA7;
     --color-btn-text: #6B302E;
     --color-btn-primary-bg: #6B302E;
-    --color-btn-primary-text: #F5F0E6;
+    --color-btn-primary-text: #FFFDF7;
 }
 
+/* Individual comment and composer cards */
 .gsc-comment-box,
-.gsc-comment {
-    background-color: #F5F0E6 !important;
-    border: 1px solid #B8AA94 !important;
-    border-radius: 8px !important;
+.gsc-comment,
+.gsc-reply-box {
+    background: #FFFDF7 !important;
+    border: 1px solid #C9BBA7 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+/* Writing area */
+.gsc-comment-box-textarea,
+.gsc-comment-box-textarea textarea,
+textarea {
+    background: #FFFDF7 !important;
+    color: #29251F !important;
+    border-radius: 13px !important;
+}
+
+/* Soft edges on the composer controls */
+.gsc-comment-box-tabs,
+.gsc-comment-box-bottom,
+.gsc-comment-box-buttons {
+    border-radius: 0 0 15px 15px !important;
+}
+
+/* Buttons */
+button,
+.btn {
+    border-radius: 999px !important;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+
+.gsc-comment-box button,
+.gsc-comment button {
+    border-radius: 999px !important;
+}
+
+/* Reactions and small interactive elements */
+.gsc-social-reaction-summary-item,
+.gsc-reactions button {
+    border-radius: 999px !important;
+}
+
+/* Keep links and accents in the site's burgundy */
+a,
+.color-fg-accent {
+    color: #6B302E !important;
+}
+
+/* Make nested replies feel like part of the same conversation */
+.gsc-reply {
+    border-left-color: #C9BBA7 !important;
 }
