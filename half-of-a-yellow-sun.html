@@ -3,6 +3,7 @@
 <head>
     <title>Half of a Yellow Sun | My Literary Corner</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="article-comments.css">
     <link rel="icon" type="image/svg+xml" href="/my-literary-corner/favicon.svg">
 </head>
 
@@ -79,20 +80,28 @@ function showVerdict(choice) {
         "Your verdict: " + choice + ". Make your case!";
 }
 </script>
-<script src="https://giscus.app/client.js"
-        data-repo="theeditorhq/my-literary-corner"
-        data-repo-id="R_kgDOWIAA0g"
-        data-category="General"
-        data-category-id="DIC_kwDOWIAA0s4DMwO0"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="https://cdn.jsdelivr.net/gh/theeditorhq/my-literary-corner@main/giscus-theme.css"
-        data-lang="en"
-        crossorigin="anonymous"
-        async>
-</script>
+
+<section class="article-comments" aria-label="Readers' discussion">
+    <div class="article-comments-heading">
+        <span class="article-comments-kicker">AFTER THE FINAL PAGE</span>
+        <h2>Readers' Discussion</h2>
+        <p>Share your thoughts on the novel. What stayed with you?</p>
+    </div>
+    <script src="https://giscus.app/client.js"
+            data-repo="theeditorhq/my-literary-corner"
+            data-repo-id="R_kgDOWIAA0g"
+            data-category="General"
+            data-category-id="DIC_kwDOWIAA0s4DMwO0"
+            data-mapping="pathname"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="bottom"
+            data-theme="https://cdn.jsdelivr.net/gh/theeditorhq/my-literary-corner@main/giscus-theme.css"
+            data-lang="en"
+            crossorigin="anonymous"
+            async>
+    </script>
+</section>
 </body>
 </html>
