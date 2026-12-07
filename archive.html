@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore every published book review, character study and literary debate from My Literary Corner. Search and browse the archive.">
+<title>The Archive — My Literary Corner</title>
+<link rel="canonical" href="https://theeditorhq.github.io/my-literary-corner/archive.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="archive.css">
+<link rel="icon" type="image/svg+xml" href="/my-literary-corner/favicon.svg">
+</head>
+<body class="archive-page">
+<div class="container">
+<header class="mag-header">
+<div class="topline"><span>THE INDEPENDENT LITERARY MAGAZINE</span><span>BOOKS · CULTURE · CONVERSATION</span><span>EST. 2026</span></div>
+<div class="masthead">
+<a class="masthead-name" href="index.html">My Literary<br><em>Corner.</em></a>
+<div class="masthead-side"><span class="masthead-stamp">ISSUE Nº 01</span><p>For the books we love,<br>the characters we question<br>and the stories we can't forget.</p></div>
+</div>
+<nav class="mag-nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="book-reviews.html">Book Reviews</a>
+<a href="character-studies.html">Character Studies</a>
+<a href="literary-debates.html">Literary Debates</a>
+<a href="archive.html" class="active" aria-current="page">The Archive</a>
+<a href="reading-room.html">The Reading Room ↗</a>
+<a href="community.html">Community Board ↗</a>
+<a href="index.html#about">About</a>
+<span class="nav-note">READ SOMETHING GOOD.</span>
+</nav>
+</header>
+<main>
+<section class="archive-hero">
+<span class="archive-kicker">THE COMPLETE EDITORIAL INDEX</span>
+<h1>Every story.<br><em>One place.</em></h1>
+<p>Browse the writing published in My Literary Corner. Search by title or subject, narrow things down by department, and find your next read.</p>
+<span class="archive-count" id="archive-count">1 PUBLISHED ARTICLE</span>
+</section>
+<section class="archive-tools" aria-label="Find an article">
+<div><label for="archive-search">Search the archive</label><input id="archive-search" type="search" placeholder="Try a title, author or topic…" autocomplete="off"></div>
+<div><label for="archive-category">Department</label><select id="archive-category"><option value="all">All departments</option><option value="Book Reviews">Book Reviews</option><option value="Character Studies">Character Studies</option><option value="Literary Debates">Literary Debates</option></select></div>
+<div><label for="archive-sort">Sort by</label><select id="archive-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></div>
+</section>
+<div class="archive-summary"><span id="archive-results" aria-live="polite">Showing 1 article</span><span>Only published pieces appear here.</span></div>
+<section class="archive-grid" id="archive-grid" aria-label="Published articles">
+<a class="archive-card" href="half-of-a-yellow-sun.html" data-category="Book Reviews" data-date="2026-12-05" data-title="Half of a Yellow Sun: A Review" data-search="chimamanda ngozi adichie fiction novel character development storytelling nigeria war">
+<span class="archive-card-meta"><span>BOOK REVIEWS</span><span>·</span><time datetime="2026-12-05">DECEMBER 2026</time></span>
+<h2>Half of a Yellow Sun: A Review</h2>
+<p>A reflection on Chimamanda Ngozi Adichie's remarkable novel, its unforgettable characters and the human stories at its heart.</p>
+<span class="archive-card-cta">READ THE REVIEW ↗</span>
+</a>
+<div class="archive-empty" id="archive-empty" hidden><h2>No articles found.</h2><p>Try another search or choose a different department.</p></div>
+</section>
+<nav class="archive-nav" aria-label="Explore departments">
+<a href="book-reviews.html">BOOK REVIEWS ↗</a>
+<a href="character-studies.html">CHARACTER STUDIES ↗</a>
+<a href="literary-debates.html">LITERARY DEBATES ↗</a>
+</nav>
+</main>
+<footer class="department-footer"><a href="index.html">My Literary Corner.</a><span>MADE FOR THE LOVE OF STORIES.</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth');return false;">BACK TO TOP ↑</a></footer>
+</div>
+<script>
+(() => {
+ const grid = document.getElementById('archive-grid');
+ const cards = Array.from(grid.querySelectorAll('.archive-card'));
+ const search = document.getElementById('archive-search');
+ const category = document.getElementById('archive-category');
+ const sort = document.getElementById('archive-sort');
+ const empty = document.getElementById('archive-empty');
+ const results = document.getElementById('archive-results');
+ const count = document.getElementById('archive-count');
+ const render = () => {
+  const term = search.value.trim().toLowerCase();
+  const filtered = cards.filter(card => {
+   const matchesTerm = (card.dataset.search + ' ' + card.dataset.title).toLowerCase().includes(term);
+   const matchesCategory = category.value === 'all' || card.dataset.category === category.value;
+   return matchesTerm && matchesCategory;
+  });
+  filtered.sort((a,b) => sort.value === 'title'
+   ? a.dataset.title.localeCompare(b.dataset.title)
+   : sort.value === 'oldest'
+    ? a.dataset.date.localeCompare(b.dataset.date)
+    : b.dataset.date.localeCompare(a.dataset.date));
+  cards.forEach(card => { card.hidden = !filtered.includes(card); });
+  filtered.forEach(card => grid.insertBefore(card, empty));
+  empty.hidden = filtered.length !== 0;
+  results.textContent = 'Showing ' + filtered.length + ' of ' + cards.length + (cards.length === 1 ? ' article' : ' articles');
+ };
+ [search, category, sort].forEach(control => control.addEventListener('input', render));
+ [category, sort].forEach(control => control.addEventListener('change', render));
+ render();
+})();
+</script>
+</body>
+</html>
