@@ -1,4 +1,3 @@
-
 /* ==========================================
    MY LITERARY CORNER
    THE COMMUNITY BOARD
@@ -22,9 +21,7 @@
     margin: 0 auto;
 }
 
-.community-header {
-    padding-top: 22px;
-}
+.community-header { padding-top: 22px; }
 
 .community-topline,
 .community-nav,
@@ -54,9 +51,7 @@
 
 .community-topline a:hover,
 .community-nav a:hover,
-.community-footer a:hover {
-    color: var(--cb-red);
-}
+.community-footer a:hover { color: var(--cb-red); }
 
 .community-masthead {
     padding: clamp(55px, 9vw, 110px) 0 55px;
@@ -132,9 +127,7 @@
     transform: rotate(-3deg);
 }
 
-.discussion-section {
-    padding: 85px 0;
-}
+.discussion-section { padding: 85px 0; }
 
 .discussion-heading {
     max-width: 750px;
@@ -163,13 +156,12 @@
 .prompt-card {
     background: var(--cb-white);
     border: 1px solid rgba(33, 29, 26, .2);
+    border-radius: 16px;
     padding: 25px 20px;
     min-height: 155px;
 }
 
-.prompt-card:nth-child(2) {
-    background: var(--cb-yellow);
-}
+.prompt-card:nth-child(2) { background: var(--cb-yellow); }
 
 .prompt-card:nth-child(3) {
     background: var(--cb-dark-red);
@@ -189,20 +181,32 @@
     margin-top: 25px;
 }
 
+/* Rounded outer frame to make the Giscus embed feel native */
 .community-comments {
     background: var(--cb-white);
-    border: 1px solid rgba(33, 29, 26, .25);
+    border: 1px solid rgba(33, 29, 26, .18);
+    border-radius: 22px;
     padding: clamp(18px, 4vw, 35px);
     min-height: 280px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(33, 29, 26, .045);
 }
 
 .comments-heading {
     padding-bottom: 18px;
     margin-bottom: 25px;
-    border-bottom: 1px solid rgba(33, 29, 26, .25);
+    border-bottom: 1px solid rgba(33, 29, 26, .18);
     font-size: 10px;
     letter-spacing: 1.2px;
     font-weight: 800;
+}
+
+.community-comments iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 16px;
 }
 
 .community-closing {
@@ -211,6 +215,7 @@
     text-align: center;
     padding: 65px 20px;
     margin-bottom: 45px;
+    border-radius: 20px;
 }
 
 .community-closing > span {
@@ -225,15 +230,14 @@
     margin: 25px 0;
 }
 
-.community-closing h2 em {
-    color: var(--cb-yellow);
-}
+.community-closing h2 em { color: var(--cb-yellow); }
 
 .community-closing a {
     display: inline-block;
     margin-top: 12px;
     padding: 13px 20px;
     border: 1px solid var(--cb-yellow);
+    border-radius: 999px;
     color: var(--cb-white);
     text-decoration: none;
     font-size: 11px;
@@ -261,21 +265,18 @@
         padding: 60px 0;
     }
 
-    .discussion-prompts {
-        grid-template-columns: 1fr;
-    }
+    .discussion-prompts { grid-template-columns: 1fr; }
 
-    .community-masthead h1 {
-        letter-spacing: -2px;
-    }
+    .community-masthead h1 { letter-spacing: -2px; }
 
     .community-topline,
     .community-nav,
-    .community-footer {
-        gap: 12px;
-    }
+    .community-footer { gap: 12px; }
 
-    .community-nav {
-        justify-content: flex-start;
+    .community-nav { justify-content: flex-start; }
+
+    .community-comments {
+        padding: 16px;
+        border-radius: 18px;
     }
 }
