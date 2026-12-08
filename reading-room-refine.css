@@ -67,3 +67,22 @@
   .reading-room-page .rr-topline span:nth-child(2) { display: none; }
   .reading-room-page .room-nav { justify-content: flex-start; }
 }
+
+
+/* THEATRE MASKS — a small classical drama emblem */
+.rr-opening-art { position:relative; }
+.rr-theatre-masks {
+  position:absolute; z-index:4; left:50%; top:50%;
+  width:min(78%,330px); transform:translate(-50%,-52%) rotate(-3deg);
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding:10px 12px 8px; background:rgba(243,234,216,.94);
+  border:1px solid #b58a4c; box-shadow:8px 9px 0 rgba(23,40,32,.2);
+}
+.rr-theatre-masks svg { display:block; width:100%; height:auto; overflow:visible; }
+.rr-theatre-masks span {
+  color:#263d32; font:800 8px/1.4 'DM Sans',sans-serif;
+  letter-spacing:1.5px; text-align:center;
+}
+@media(max-width:600px) {
+ .rr-theatre-masks { width:min(84%,300px); }
+}
