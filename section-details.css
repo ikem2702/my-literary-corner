@@ -99,51 +99,6 @@
  .character-studies-page .department-hero .investigation-stamp { right:7%; bottom:8px; }
 }
 
-/* A judge's bench and gavel, drawn in CSS so it stays crisp at every size. */
-.literary-debates-page .department-hero {
-  min-height:520px; padding-right:clamp(250px,34vw,410px);
-}
-.literary-debates-page .department-hero::after { display:none; }
-.literary-debates-page .gavel-display {
-  position:absolute; z-index:2; right:5%; top:95px; width:min(34%,370px); height:300px;
-  display:flex; align-items:flex-end; justify-content:center;
-}
-.literary-debates-page .gavel-soundblock {
-  position:absolute; bottom:27px; width:210px; height:48px;
-  background:linear-gradient(#b88d50,#76502d); border:3px solid #4a3022;
-  border-radius:7px 7px 3px 3px; box-shadow:0 9px 0 #1c1715,0 14px 18px rgba(0,0,0,.35);
-}
-.literary-debates-page .gavel-soundblock::before {
-  content:""; position:absolute; left:-12px; right:-12px; top:-9px; height:12px;
-  background:#d0a25f; border:2px solid #4a3022; border-radius:5px;
-}
-.literary-debates-page .gavel-handle {
-  position:absolute; z-index:3; bottom:82px; width:17px; height:165px;
-  background:linear-gradient(90deg,#59351e,#c18b4b 45%,#704321);
-  border:2px solid #3c261b; border-radius:9px; transform:rotate(43deg);
-  transform-origin:bottom center; box-shadow:5px 5px 8px rgba(0,0,0,.35);
-  animation:gavelSettle 5s ease-in-out infinite;
-}
-.literary-debates-page .gavel-head {
-  position:absolute; z-index:4; bottom:220px; width:94px; height:39px;
-  background:linear-gradient(#d6ad6c,#85572d); border:3px solid #4a3022;
-  border-radius:12px; transform:rotate(43deg); box-shadow:5px 6px 9px rgba(0,0,0,.35);
-}
-.literary-debates-page .gavel-head::before,.literary-debates-page .gavel-head::after {
-  content:""; position:absolute; top:-5px; width:17px; height:45px;
-  background:linear-gradient(#d9b477,#80512b); border:2px solid #4a3022; border-radius:7px;
-}
-.literary-debates-page .gavel-head::before { left:-8px; }
-.literary-debates-page .gavel-head::after { right:-8px; }
-.literary-debates-page .court-caption {
-  position:absolute; bottom:-2px; color:#dfc18b;
-  font:800 9px 'DM Sans',sans-serif; letter-spacing:2px; text-align:center;
-}
-@keyframes gavelSettle { 0%,82%,100%{transform:rotate(43deg)} 88%{transform:rotate(38deg)} 94%{transform:rotate(43deg)} }
-@media(max-width:760px) {
- .literary-debates-page .department-hero { min-height:760px; padding-right:clamp(24px,6vw,45px); padding-bottom:340px; }
- .literary-debates-page .gavel-display { top:auto; bottom:45px; left:50%; right:auto; width:290px; transform:translateX(-50%) scale(.88); }
-}
 @media(prefers-reduced-motion:reduce) {
- .community-masthead::after,.literary-debates-page .gavel-handle { animation:none !important; }
+ .community-masthead::after { animation:none !important; }
 }
