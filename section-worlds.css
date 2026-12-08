@@ -125,3 +125,36 @@
 @media(prefers-reduced-motion:reduce) {
  .reading-room-page .rr-art-circle, .character-studies-page .investigation-stamp { animation:none !important; }
 }
+
+
+/* READING ROOM GAMES — keep text legible on forest-green surfaces */
+.reading-room-page .featured-game,
+.reading-room-page .featured-game .game-number,
+.reading-room-page .featured-game h2,
+.reading-room-page .featured-game p {
+  color: #f4eddf;
+}
+.reading-room-page .featured-game .game-symbol,
+.reading-room-page .featured-game .game-action,
+.reading-room-page .featured-game .rr-card-doodle {
+  color: #e2c58f;
+}
+.reading-room-page .case-label {
+  background: #263d32;
+  color: #f4eddf;
+}
+.reading-room-page .rr-game-zone .choice-btn,
+.reading-room-page .rr-game-zone .quiz-option,
+.reading-room-page .rr-game-zone #blind-yes,
+.reading-room-page .rr-game-zone #blind-no {
+  background: #263d32;
+  color: #f4eddf;
+  border-color: #172820;
+}
+.reading-room-page .rr-game-zone .choice-btn:hover,
+.reading-room-page .rr-game-zone .quiz-option:hover,
+.reading-room-page .rr-game-zone #blind-yes:hover,
+.reading-room-page .rr-game-zone #blind-no:hover {
+  background: #b58a4c;
+  color: #172820;
+}
