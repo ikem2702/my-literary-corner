@@ -1,0 +1,85 @@
+/* COMMUNITY BOARD — the literary society noticeboard */
+.community-page {
+  --cb-red:#8b3d35; --cb-dark-red:#54312d; --cb-yellow:#d6b879;
+  --cb-olive:#58634b; --cb-paper:#f1e8d8; --cb-white:#fffaf0; --cb-ink:#28241f;
+  background:#ded3c1;
+  background-image:radial-gradient(rgba(78,62,43,.12) .7px,transparent .7px);
+  background-size:9px 9px;
+}
+.community-container { max-width:1160px; }
+.community-header {
+  position:relative; margin-top:22px; padding:22px 30px 0;
+  background:#344638; color:#f4ecdc; border:1px solid #263529;
+  box-shadow:0 12px 28px rgba(38,45,35,.16); overflow:hidden;
+}
+.community-header::before {
+  content:""; position:absolute; inset:12px; border:1px solid rgba(214,184,121,.42); pointer-events:none;
+}
+.community-topline,.community-masthead,.community-nav { position:relative; z-index:1; }
+.community-topline { border-color:rgba(244,236,220,.35); color:#e3d4b7; }
+.community-topline a,.community-nav a { color:#f4ecdc; }
+.community-topline a:hover,.community-nav a:hover { color:#e0bd7d; }
+.community-masthead { max-width:900px; padding:clamp(48px,8vw,90px) 3% 55px; }
+.community-eyebrow,.community-label { color:#9a493e; }
+.community-masthead .community-eyebrow { color:#dfc18b; }
+.community-masthead h1 { color:#f4ecdc; }
+.community-masthead h1 em { color:#dfc18b; }
+.community-intro { color:#e5ddce; }
+.community-nav { border-color:rgba(244,236,220,.4); }
+.community-welcome { position:relative; margin:36px 0 0; padding:65px 5%; background:#f4ecdc; border:1px solid #c5b69d; box-shadow:7px 8px 0 rgba(75,61,43,.13); }
+.community-welcome::before {
+  content:"A NOTE FROM THE EDITORS"; position:absolute; top:-12px; left:28px;
+  padding:6px 12px; background:#d6b879; color:#28241f;
+  border:1px solid #8c795b; font-size:9px; font-weight:900; letter-spacing:1.6px; transform:rotate(-2deg);
+}
+.community-welcome h2 { color:#344638; }
+.community-welcome h2 em { color:#8b3d35; }
+.community-welcome-copy { color:#49453d; }
+.discussion-section { padding:78px 0; }
+.discussion-heading h2 { color:#344638; }
+.discussion-heading h2 em { color:#8b3d35; }
+.discussion-prompts { gap:18px; margin:38px 0 62px; }
+.prompt-card {
+  position:relative; min-height:190px; padding:28px 23px 24px;
+  background:#fffaf0; border:1px solid #bcae96; border-radius:2px;
+  box-shadow:4px 5px 0 rgba(76,62,44,.14); transition:transform .25s ease,box-shadow .25s ease;
+}
+.prompt-card::before {
+  content:""; position:absolute; top:10px; left:50%; width:10px; height:10px;
+  border-radius:50%; background:#8b3d35; box-shadow:0 1px 2px rgba(0,0,0,.25); transform:translateX(-50%);
+}
+.prompt-card:nth-child(2) { background:#e9ddc6; }
+.prompt-card:nth-child(3) { background:#e0e4d7; color:#28241f; }
+.prompt-card:nth-child(3) h3 { color:#344638; }
+.prompt-card:hover { transform:translateY(-6px) rotate(-.5deg); box-shadow:6px 10px 0 rgba(76,62,44,.15); }
+.prompt-card span { display:block; margin-top:9px; color:#8b3d35; }
+.prompt-card h3 { color:#344638; font-size:22px; }
+.community-comments {
+  background:#f4ecdc; border:1px solid #bcae96; border-radius:3px;
+  padding:clamp(18px,4vw,35px); box-shadow:7px 8px 0 rgba(76,62,44,.13);
+}
+.comments-heading { border-bottom:1px dashed #bcae96; color:#344638; }
+.comments-heading span:first-child { color:#8b3d35; }
+.community-comments iframe { border-radius:4px; }
+.community-closing {
+  position:relative; background:#344638; color:#f4ecdc; border:1px solid #263529;
+  border-radius:3px; box-shadow:8px 9px 0 #bcae96; margin:10px 0 55px;
+}
+.community-closing::before {
+  content:"THE LITERARY SOCIETY"; display:block; width:max-content; max-width:90%;
+  margin:0 auto 18px; padding:7px 13px; border:1px solid #d6b879;
+  color:#dfc18b; font-size:9px; font-weight:900; letter-spacing:2px;
+}
+.community-closing h2 em { color:#dfc18b; }
+.community-closing a { border-color:#dfc18b; border-radius:2px; }
+.community-closing a:hover { background:#dfc18b; color:#344638; }
+.community-footer { border-color:#344638; }
+.community-footer a:first-child { color:#8b3d35; }
+@media(max-width:700px) {
+  .community-header { padding:18px 15px 0; }
+  .community-welcome { padding:48px 22px; }
+  .prompt-card { min-height:150px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .prompt-card { transition:none; }
+}
