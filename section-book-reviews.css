@@ -1,15 +1,18 @@
-/* Book Reviews — editorial review files / annotated reading desk */
+/* Book Reviews — colourful editorial reading room */
 .book-reviews-page {
-    --review-ink:#292522;
-    --review-paper:#f5f0e6;
+    --review-ink:#25232b;
+    --review-paper:#fff8e9;
     --review-card:#fffdf8;
-    --review-red:#9d3437;
-    --review-muted:#786d61;
-    --review-rule:#cfc2ae;
-    --review-gold:#bd9657;
+    --review-red:#e34d45;
+    --review-coral:#ff8066;
+    --review-blue:#315caa;
+    --review-teal:#247d78;
+    --review-yellow:#f2c94c;
+    --review-lilac:#b9a4df;
+    --review-rule:#d8cbb8;
 }
 .book-reviews-page .department-hero {
-    min-height:390px;
+    min-height:410px;
     position:relative;
     display:flex;
     flex-direction:column;
@@ -17,36 +20,42 @@
     margin:38px 0 48px;
     padding:clamp(34px,7vw,76px);
     color:var(--review-ink);
-    background:var(--review-paper);
-    border:1px solid var(--review-rule);
+    background:
+      radial-gradient(circle at 88% 18%,rgba(242,201,76,.95) 0 8%,transparent 8.3%),
+      radial-gradient(circle at 78% 82%,rgba(185,164,223,.8) 0 13%,transparent 13.3%),
+      linear-gradient(118deg,#ffe4c9 0%,#ffd4c2 46%,#f4b5a5 100%);
+    border:1px solid #e6a995;
     overflow:hidden;
 }
 .book-reviews-page .department-hero::before {
     content:"";
     position:absolute;
     inset:14px;
-    border:1px solid rgba(157,52,55,.24);
+    border:1px solid rgba(37,35,43,.25);
     pointer-events:none;
 }
 .book-reviews-page .department-hero::after {
     content:"";
     position:absolute;
-    width:240px;
-    height:320px;
-    right:9%;
+    width:225px;
+    height:300px;
+    right:10%;
     top:50%;
-    transform:translateY(-50%) rotate(5deg);
-    border:1px solid rgba(41,37,34,.22);
+    transform:translateY(-50%) rotate(7deg);
+    border:2px solid #25232b;
+    border-radius:3px 12px 12px 3px;
     background:
-      linear-gradient(145deg,transparent 0 42%,rgba(157,52,55,.08) 42% 43%,transparent 43%),
-      repeating-linear-gradient(0deg,transparent 0 28px,rgba(41,37,34,.07) 29px 30px),
-      #e9dfce;
-    box-shadow:10px 10px 0 -2px var(--review-red),20px 20px 0 -4px #d5c7b0;
+      linear-gradient(90deg,rgba(37,35,43,.14) 0 8px,transparent 8px),
+      radial-gradient(circle at 70% 30%,#f2c94c 0 12%,transparent 12.5%),
+      linear-gradient(145deg,transparent 0 45%,rgba(49,92,170,.2) 45% 47%,transparent 47%),
+      repeating-linear-gradient(0deg,transparent 0 28px,rgba(37,35,43,.08) 29px 30px),
+      #fff8e9;
+    box-shadow:12px 12px 0 -2px var(--review-blue),24px 24px 0 -4px var(--review-teal);
 }
 .book-reviews-page .department-kicker {
     position:relative;
     z-index:2;
-    color:var(--review-red);
+    color:#8d302e;
 }
 .book-reviews-page .department-hero h1 {
     position:relative;
@@ -54,22 +63,22 @@
     max-width:650px;
     color:var(--review-ink);
 }
-.book-reviews-page .department-hero h1 em { color:var(--review-red); }
+.book-reviews-page .department-hero h1 em { color:var(--review-blue); }
 .book-reviews-page .department-hero p {
     position:relative;
     z-index:2;
     max-width:540px;
-    color:#514940;
+    color:#443b3c;
 }
 .book-reviews-page .review-hero-note {
     position:absolute;
     z-index:3;
-    right:calc(9% + 55px);
+    right:calc(10% + 47px);
     top:50%;
-    transform:translateY(-50%) rotate(5deg);
-    color:var(--review-red);
+    transform:translateY(-50%) rotate(7deg);
+    color:var(--review-teal);
     font-family:'Playfair Display',Georgia,serif;
-    font-size:clamp(20px,3vw,34px);
+    font-size:clamp(20px,3vw,32px);
     font-weight:800;
     line-height:1.35;
     letter-spacing:2px;
@@ -78,10 +87,11 @@
     position:absolute;
     z-index:4;
     right:5%;
-    bottom:12%;
+    bottom:11%;
     padding:10px 13px;
     border:2px solid var(--review-red);
     color:var(--review-red);
+    background:#fff8e9;
     font-size:10px;
     font-weight:900;
     line-height:1.2;
@@ -98,9 +108,10 @@
     justify-content:space-between;
     gap:12px;
     margin-bottom:13px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--review-rule);
-    color:var(--review-red);
+    padding:10px 12px;
+    border-bottom:2px solid var(--review-blue);
+    background:#e5edf9;
+    color:var(--review-blue);
     font-size:9px;
     font-weight:900;
     letter-spacing:1.5px;
@@ -117,9 +128,10 @@
     align-items:stretch;
     padding:18px;
     margin:0 0 18px;
-    border:1px solid var(--review-rule);
-    background:var(--review-card);
-    box-shadow:5px 5px 0 rgba(41,37,34,.07);
+    border:1px solid #e2b7a6;
+    border-radius:5px 18px 5px 5px;
+    background:linear-gradient(115deg,#fffdf8 0%,#fff5e9 100%);
+    box-shadow:6px 6px 0 rgba(227,77,69,.13);
 }
 .book-reviews-page .review-entry-art {
     min-height:190px;
@@ -128,8 +140,11 @@
     justify-content:space-between;
     padding:17px;
     color:#fffaf0;
-    background:var(--review-red);
-    border:1px solid #77272b;
+    background:
+      radial-gradient(circle at 85% 18%,var(--review-yellow) 0 9%,transparent 9.5%),
+      linear-gradient(145deg,var(--review-blue),#263d76 72%);
+    border:1px solid #23386c;
+    border-radius:3px 12px 3px 3px;
 }
 .book-reviews-page .review-entry-art span {
     font-size:9px;
@@ -156,47 +171,55 @@
     gap:9px;
 }
 .book-reviews-page .article-entry h3 { color:var(--review-ink); }
-.book-reviews-page .article-entry p {
-    color:#5c534a;
-    font-size:13px;
-}
+.book-reviews-page .article-entry p { color:#5c534a; font-size:13px; }
 .book-reviews-page .entry-tag {
-    color:var(--review-red);
+    display:inline-block;
+    padding:6px 9px;
+    color:#fff;
+    background:var(--review-teal);
+    border-radius:2px;
+    font-size:9px;
 }
 .book-reviews-page .review-read-link {
     display:inline-block;
     margin-top:5px;
-    padding-bottom:4px;
-    border-bottom:1px solid var(--review-red);
-    color:var(--review-red);
+    padding:9px 12px;
+    color:#fff;
+    background:var(--review-red);
+    border-radius:2px;
     font-size:9px;
     font-weight:900;
     letter-spacing:1.3px;
     text-decoration:none;
+    transition:background .2s ease,transform .2s ease;
 }
-.book-reviews-page .review-read-link:hover { color:var(--review-ink); }
+.book-reviews-page .review-read-link:hover {
+    color:#fff;
+    background:var(--review-blue);
+    transform:translateY(-2px);
+}
 .book-reviews-page .review-coming-note {
     padding:19px 22px;
-    border-left:3px solid var(--review-gold);
-    background:#eee7da;
+    border-left:4px solid var(--review-yellow);
+    background:#f0eafa;
 }
 .book-reviews-page .review-coming-note .hand-note {
-    color:var(--review-red);
+    color:var(--review-blue);
     font-family:'Caveat',cursive;
     font-size:25px;
 }
 .book-reviews-page .review-coming-note p {
     margin:4px 0 0;
-    color:#5c534a;
+    color:#51495c;
     font-size:12px;
 }
 .book-reviews-page .department-aside {
     position:relative;
     padding:28px 24px 30px;
-    color:var(--review-ink);
-    background:#e9dfce;
-    border:1px solid var(--review-rule);
-    border-radius:0;
+    color:#fffdf8;
+    background:var(--review-teal);
+    border:1px solid #185d59;
+    border-radius:3px 18px 3px 3px;
     transform:rotate(1deg);
 }
 .book-reviews-page .department-aside::before {
@@ -205,20 +228,20 @@
     width:max-content;
     margin:0 auto 20px;
     padding:7px 13px;
-    border:1px solid var(--review-red);
-    color:var(--review-red);
+    border:1px solid var(--review-yellow);
+    color:var(--review-yellow);
     font-family:Georgia,serif;
     font-size:9px;
     letter-spacing:2px;
 }
-.book-reviews-page .department-aside span { color:var(--review-red); }
+.book-reviews-page .department-aside span { color:var(--review-yellow); }
 .book-reviews-page .department-aside p {
-    color:var(--review-ink);
+    color:#fffdf8;
     font-family:'Playfair Display',Georgia,serif;
 }
 .book-reviews-page .aside-scribble {
     margin-top:20px;
-    color:var(--review-red);
+    color:#ffe0a0;
     font-family:'Caveat',cursive;
     font-size:21px;
 }
@@ -234,7 +257,7 @@
         top:auto;
         bottom:9%;
         transform:rotate(5deg);
-        opacity:.65;
+        opacity:.8;
     }
     .book-reviews-page .review-hero-note {
         right:calc(7% + 23px);
