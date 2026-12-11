@@ -158,3 +158,53 @@
   background: #b58a4c;
   color: #172820;
 }
+
+
+/* LITERARY DEBATES — mobile layout: keep the gavel below the copy */
+@media (max-width:760px) {
+  .literary-debates-page .department-hero {
+    min-height:0;
+    padding:32px 24px 30px;
+  }
+  .literary-debates-page .department-hero::before {
+    position:relative;
+    top:auto;
+    right:auto;
+    display:inline-block;
+    margin:0 0 22px;
+    max-width:100%;
+    line-height:1.5;
+  }
+  .literary-debates-page .department-hero::after {
+    content:none;
+  }
+  .literary-debates-page .department-kicker {
+    display:block;
+    line-height:1.7;
+  }
+  .literary-debates-page .department-hero h1 {
+    margin:18px 0;
+    font-size:clamp(43px,11vw,66px);
+    line-height:1.02;
+    letter-spacing:-2px;
+  }
+  .literary-debates-page .department-hero p {
+    margin:16px 0 0;
+    font-size:18px;
+    line-height:1.65;
+  }
+  .literary-debates-page .court-gavel {
+    position:relative;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    left:auto;
+    width:min(100%,380px);
+    margin:30px auto 0;
+    padding:10px;
+    transform:none;
+  }
+  .literary-debates-page .court-gavel img {
+    aspect-ratio:1.4;
+  }
+}
