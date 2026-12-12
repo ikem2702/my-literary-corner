@@ -226,3 +226,18 @@
         letter-spacing: -1.5px;
     }
 }
+
+
+/* READABILITY PASS — decorative department artwork must not crowd copy */
+@media (min-width: 761px) {
+  .literary-debates-page .department-hero { padding-right: clamp(330px, 42vw, 510px); }
+  .literary-debates-page .department-hero h1,
+  .literary-debates-page .department-hero p { position: relative; z-index: 1; }
+}
+@media (max-width: 760px) {
+  .literary-debates-page .department-hero { padding: 30px 22px; }
+  .literary-debates-page .department-hero h1 { font-size: clamp(40px, 10vw, 60px); line-height: 1.12; letter-spacing: -1px; }
+  .literary-debates-page .department-hero p { font-size: 17px; line-height: 1.7; }
+  .character-studies-page .department-hero { padding: 30px 22px 410px; }
+  .character-studies-page .department-hero h1 { font-size: clamp(40px, 10vw, 60px); line-height: 1.12; letter-spacing: -1px; }
+}
