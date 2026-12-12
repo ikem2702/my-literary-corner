@@ -1123,3 +1123,21 @@
     .archive-badge-wrap { padding: 10px 2% 0; }
     .archive-badge { font-size: 8px; padding: 8px 12px; }
 }
+
+
+/* READABILITY PASS — homepage */
+.hero-copy h1 { line-height: .92; letter-spacing: -5px; }
+.masthead-name { line-height: .92; letter-spacing: -4px; }
+.section-heading h2, .about-heading h2 { line-height: 1.08; letter-spacing: -2px; }
+.department-title { line-height: 1.16; letter-spacing: -.5px; }
+.department-description, .hero-description, .feature-intro, .about-copy { line-height: 1.75; }
+@media (max-width: 760px) {
+  .masthead-name { line-height: .98; letter-spacing: -2px; font-size: clamp(48px, 13vw, 76px); }
+  .hero-copy h1 { font-size: clamp(58px, 15vw, 94px); line-height: .98; letter-spacing: -3px; }
+  .hero-description { line-height: 1.7; }
+  .section-heading h2, .about-heading h2 { line-height: 1.12; letter-spacing: -1px; }
+  .paper-big { line-height: .98; letter-spacing: -1px; }
+  .art-paper-two { line-height: 1.12; }
+  .department-title { font-size: clamp(25px, 7vw, 32px); line-height: 1.18; }
+  .department-description { line-height: 1.7; }
+}
