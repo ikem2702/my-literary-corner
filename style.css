@@ -479,3 +479,18 @@ input {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* READABILITY PASS — keep decorative layouts, give text room to breathe */
+p, li { overflow-wrap: break-word; }
+p { line-height: 1.75; }
+h1, h2, h3 { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 650px) {
+  h1 { line-height: 1.08; letter-spacing: -1.5px; }
+  h2 { line-height: 1.18; letter-spacing: -.5px; }
+  h3 { letter-spacing: 2px; line-height: 1.45; }
+  p { line-height: 1.75; }
+  nav { row-gap: 8px; }
+  nav a { line-height: 1.5; }
+  .welcome, .book, #about { transform: none; }
+}
