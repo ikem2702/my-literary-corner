@@ -208,3 +208,21 @@
     aspect-ratio:1.4;
   }
 }
+
+
+/* READING ROOM — mobile opening headline spacing fix.
+   This file loads after the other Reading Room stylesheets. */
+.reading-room-page .rr-opening-copy h2 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+@media (max-width: 760px) {
+    .reading-room-page .rr-opening-copy h2 {
+        font-size: clamp(38px, 10.5vw, 58px);
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+    }
+}
