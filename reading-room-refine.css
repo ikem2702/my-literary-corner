@@ -81,3 +81,81 @@
 @media(max-width:600px) {
  .reading-room-page .rr-theatre-icon { font-size:clamp(36px,11vw,58px); }
 }
+
+
+/* MOBILE GAME FLOW — keep each prompt and its answers together,
+   with less dead space between activities. */
+@media (max-width: 760px) {
+  .reading-room-page .rr-game-zone {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .reading-room-page .rr-zone-heading {
+    margin-bottom: 20px;
+  }
+  .reading-room-page .rr-game-panel {
+    margin: 14px auto;
+    padding: 17px 15px;
+    scroll-margin-top: 14px;
+  }
+  .reading-room-page .rr-game-index {
+    margin-bottom: 12px;
+  }
+  .reading-room-page .rr-game-panel > .eyebrow {
+    margin: 8px 0 5px;
+  }
+  .reading-room-page .rr-game-panel > h2 {
+    margin: 5px 0 8px;
+    font-size: clamp(26px, 7vw, 36px);
+  }
+  .reading-room-page .rr-game-panel > .section-description {
+    margin: 6px 0 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .reading-room-page .rr-game-panel .paper-panel,
+  .reading-room-page .rr-game-panel .mystery-card {
+    margin-top: 14px;
+    padding: 17px 14px;
+  }
+  .reading-room-page .rr-game-panel .paper-panel h3,
+  .reading-room-page .rr-game-panel .mystery-card h3 {
+    margin: 12px 0;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+  .reading-room-page .rr-game-panel .clue {
+    padding: 10px 0;
+  }
+  .reading-room-page .rr-game-panel .clue p,
+  .reading-room-page .rr-game-panel .paper-panel p,
+  .reading-room-page .rr-game-panel .mystery-card p {
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .reading-room-page .rr-game-panel .question {
+    margin: 16px 0 8px;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .reading-room-page .rr-game-panel .choice-row,
+  .reading-room-page .rr-game-panel .quiz-options,
+  .reading-room-page .rr-game-panel .rr-blind-actions {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .reading-room-page .rr-game-panel .choice-btn,
+  .reading-room-page .rr-game-panel .quiz-option,
+  .reading-room-page .rr-game-panel #blind-yes,
+  .reading-room-page .rr-game-panel #blind-no {
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+  .reading-room-page .rr-game-panel .game-result {
+    margin-top: 14px;
+    padding: 14px;
+    font-size: 13px;
+  }
+}
