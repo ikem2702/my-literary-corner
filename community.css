@@ -280,3 +280,13 @@
         border-radius: 18px;
     }
 }
+
+
+/* READABILITY PASS — community board */
+.community-masthead h1, .community-welcome h2, .discussion-heading h2, .community-closing h2 { line-height: 1.12; letter-spacing: -1.5px; }
+.community-intro, .community-welcome-copy, .prompt-card p { line-height: 1.75; }
+@media (max-width: 700px) {
+  .community-masthead h1 { font-size: clamp(42px, 11vw, 64px); line-height: 1.12; letter-spacing: -1px; }
+  .community-welcome h2, .discussion-heading h2, .community-closing h2 { line-height: 1.15; letter-spacing: -1px; }
+  .community-welcome-copy, .community-intro, .prompt-card p { line-height: 1.7; }
+}
