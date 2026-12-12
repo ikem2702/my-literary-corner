@@ -1183,3 +1183,30 @@
         letter-spacing: -1.5px;
     }
 }
+
+
+/* READABILITY PASS — Reading Room */
+.reading-room-page .rr-title-wrap h1 { line-height: 1.02; letter-spacing: -4px; }
+.reading-room-page .rr-opening-copy h2,
+.reading-room-page .rr-zone-heading h2,
+.reading-room-page .rr-section-heading h2,
+.reading-room-page .rr-game-panel > h2,
+.reading-room-page .community-section h2 { line-height: 1.12; letter-spacing: -1.5px; }
+.reading-room-page .game-card h2,
+.reading-room-page .paper-panel h3,
+.reading-room-page .mystery-card h3 { line-height: 1.2; letter-spacing: -.5px; }
+.reading-room-page .game-card p,
+.reading-room-page .rr-game-panel p,
+.reading-room-page .paper-panel p,
+.reading-room-page .mystery-card p,
+.reading-room-page .community-section p { line-height: 1.7; }
+@media (max-width: 760px) {
+  .reading-room-page .rr-title-wrap h1 { font-size: clamp(45px, 12vw, 76px); line-height: 1.08; letter-spacing: -2px; }
+  .reading-room-page .rr-opening-copy h2 { font-size: clamp(38px, 10vw, 58px); line-height: 1.12; letter-spacing: -1px; }
+  .reading-room-page .rr-zone-heading h2 { font-size: clamp(38px, 10vw, 58px); line-height: 1.12; }
+  .reading-room-page .rr-game-panel > h2 { line-height: 1.15; }
+  .reading-room-page .game-card h2 { line-height: 1.18; }
+  .reading-room-page .rr-game-panel,
+  .reading-room-page .paper-panel,
+  .reading-room-page .mystery-card { overflow-wrap: break-word; }
+}
