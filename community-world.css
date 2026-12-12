@@ -83,3 +83,14 @@
 @media(prefers-reduced-motion:reduce) {
   .prompt-card { transition:none; }
 }
+
+
+/* READABILITY PASS — noticeboard copy */
+.community-masthead h1 { line-height: 1.12; letter-spacing: -2px; }
+.community-welcome h2, .discussion-heading h2, .community-closing h2 { line-height: 1.15; letter-spacing: -1px; }
+.community-welcome-copy, .community-intro, .prompt-card p { line-height: 1.75; }
+@media (max-width: 700px) {
+  .community-masthead h1 { font-size: clamp(40px, 10vw, 62px); line-height: 1.12; letter-spacing: -1px; }
+  .community-welcome h2, .discussion-heading h2, .community-closing h2 { line-height: 1.16; }
+  .community-welcome-copy, .community-intro, .prompt-card p { line-height: 1.7; }
+}
