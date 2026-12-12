@@ -243,22 +243,3 @@
 }
 
 
-/* CHARACTER STUDIES — a barely-there violet undertone, keeping the
-   dim, investigative atmosphere intact. */
-.character-studies-page {
-  background-color: #d5cfda;
-  background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(133, 112, 160, .10), transparent 42%),
-    radial-gradient(#b9b0c0 .7px, transparent .7px);
-}
-.character-studies-page .department-hero {
-  background:
-    radial-gradient(ellipse at 82% 22%, rgba(105, 79, 137, .20), transparent 48%),
-    linear-gradient(115deg, #28272b 0%, #2b292f 58%, #302b35 100%);
-  border-color: #211e26;
-  box-shadow: 10px 12px 0 rgba(48, 37, 59, .20);
-}
-.character-studies-page .department-hero::after {
-  border-color: rgba(190, 170, 211, .30);
-  background: radial-gradient(circle at center, transparent 0 35%, rgba(190, 170, 211, .10) 36% 37%, transparent 38%);
-}
