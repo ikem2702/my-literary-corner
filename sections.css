@@ -50,3 +50,18 @@
  .article-entry { align-items:flex-start; flex-direction:column; gap:8px; }
  .department-footer { flex-wrap:wrap; }
 }
+
+
+/* READABILITY PASS — department pages */
+.department-hero h1 { line-height: 1.08; letter-spacing: -2px; }
+.department-hero p, .article-entry p, .department-aside p { line-height: 1.75; }
+.department-content h2 { line-height: 1.18; }
+.article-entry h3 { line-height: 1.2; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .department-hero { padding: 34px 24px; }
+  .department-hero h1 { font-size: clamp(40px, 10vw, 62px); line-height: 1.1; letter-spacing: -1px; }
+  .department-hero p { font-size: 17px; line-height: 1.7; }
+  .department-content h2 { line-height: 1.2; }
+  .department-aside { transform: none; }
+  .department-footer { line-height: 1.6; }
+}
